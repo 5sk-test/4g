@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>4 «Г» класс — Интерактивные тесты</title>
+<title>4Г класс — Интерактивные тесты</title>
 <style>
   * {
     box-sizing: border-box;
@@ -14,17 +14,17 @@
   body {
     background-color: #fdf6f8;
     color: #1e293b;
-    line-height: 1.55;
-    padding: 24px 15px 60px;
+    line-height: 1.5;
+    padding: 24px 16px 60px;
   }
   .container {
-    max-width: 800px;
+    max-width: 820px;
     margin: 0 auto;
   }
   .header-card {
     background: linear-gradient(135deg, #be123c, #7e22ce);
     color: #ffffff;
-    padding: 32px 24px;
+    padding: 28px 24px;
     border-radius: 18px;
     box-shadow: 0 8px 24px rgba(190, 18, 60, 0.22);
     margin-bottom: 24px;
@@ -43,61 +43,72 @@
   .header-card h1 {
     font-size: 28px;
     font-weight: 700;
-    margin-bottom: 8px;
   }
-  .header-card p {
-    font-size: 15px;
-    opacity: 0.9;
-  }
-  .tests-list {
+  .test-list {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .test-link-card {
+  .test-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
     background: #ffffff;
     padding: 20px 24px;
     border-radius: 16px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     border: 1px solid #fce7f3;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     text-decoration: none;
-    color: #0f172a;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    color: inherit;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
-  .test-link-card:hover {
+  .test-row:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(190, 18, 60, 0.12);
-    border-color: #fda4af;
+    box-shadow: 0 8px 20px rgba(190, 18, 60, 0.1);
+    border-color: #fbcfe8;
   }
-  .test-info {
+  .row-info {
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
-  .test-subject {
-    font-size: 13px;
+  .row-subject {
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: #be123c;
   }
-  .test-title {
+  .row-title {
     font-size: 18px;
     font-weight: 700;
-    color: #1e293b;
+    color: #0f172a;
   }
-  .test-arrow {
+  .btn-open {
+    flex-shrink: 0;
+    display: inline-block;
     background: linear-gradient(135deg, #be123c, #9333ea);
     color: #ffffff;
-    padding: 8px 16px;
+    padding: 10px 20px;
     border-radius: 10px;
     font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
-    margin-left: 16px;
+    transition: opacity 0.16s ease;
+  }
+  .test-row:hover .btn-open {
+    opacity: 0.92;
+  }
+  @media (max-width: 540px) {
+    .test-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .btn-open {
+      width: 100%;
+      text-align: center;
+    }
   }
 </style>
 </head>
@@ -105,66 +116,65 @@
 
 <div class="container">
   <div class="header-card">
-    <div class="subject-badge">Школа № 5 • 4 «Г» класс</div>
+    <div class="subject-badge">4Г КЛАСС</div>
     <h1>Интерактивные тесты</h1>
-    <p>Выберите нужный тест из списка ниже, чтобы приступить к выполнению</p>
   </div>
 
-  <div class="tests-list">
-    <a class="test-link-card" href="alenkiy_cvetochek.html">
-      <div class="test-info">
-        <span class="test-subject">Литературное чтение</span>
-        <span class="test-title">1. С. Т. Аксаков «Аленький цветочек»</span>
+  <div class="test-list">
+    <a href="alenkiy_cvetochek.html" class="test-row">
+      <div class="row-info">
+        <span class="row-subject">ЛИТЕРАТУРНОЕ ЧТЕНИЕ</span>
+        <span class="row-title">1. С. Т. Аксаков «Аленький цветочек»</span>
       </div>
-      <span class="test-arrow">Открыть &rarr;</span>
+      <span class="btn-open">Открыть →</span>
     </a>
 
-    <a class="test-link-card" href="mishkina_kasha.html">
-      <div class="test-info">
-        <span class="test-subject">Литературное чтение</span>
-        <span class="test-title">2. Н. Н. Носов «Мишкина каша»</span>
+    <a href="mishkina_kasha.html" class="test-row">
+      <div class="row-info">
+        <span class="row-subject">ЛИТЕРАТУРНОЕ ЧТЕНИЕ</span>
+        <span class="row-title">2. Н. Н. Носов «Мишкина каша»</span>
       </div>
-      <span class="test-arrow">Открыть &rarr;</span>
+      <span class="btn-open">Открыть →</span>
     </a>
 
-    <a class="test-link-card" href="sklonenie.html">
-      <div class="test-info">
-        <span class="test-subject">Русский язык</span>
-        <span class="test-title">3. Склонение имён существительных</span>
+    <a href="skloneniya.html" class="test-row">
+      <div class="row-info">
+        <span class="row-subject">РУССКИЙ ЯЗЫК</span>
+        <span class="row-title">3. Склонение имён существительных</span>
       </div>
-      <span class="test-arrow">Открыть &rarr;</span>
+      <span class="btn-open">Открыть →</span>
     </a>
 
-    <a class="test-link-card" href="arctic_tundra.html">
-      <div class="test-info">
-        <span class="test-subject">Окружающий мир</span>
-        <span class="test-title">4. Арктика и тундра</span>
+    <a href="arctic_tundra.html" class="test-row">
+      <div class="row-info">
+        <span class="row-subject">ОКРУЖАЮЩИЙ МИР</span>
+        <span class="row-title">4. Арктика и тундра</span>
       </div>
-      <span class="test-arrow">Открыть &rarr;</span>
+      <span class="btn-open">Открыть →</span>
     </a>
 
-    <a class="test-link-card" href="north_america.html">
-      <div class="test-info">
-        <span class="test-subject">География</span>
-        <span class="test-title">5. Северная Америка</span>
+    <a href="north_america.html" class="test-row">
+      <div class="row-info">
+        <span class="row-subject">ГЕОГРАФИЯ</span>
+        <span class="row-title">5. Северная Америка</span>
       </div>
-      <span class="test-arrow">Открыть &rarr;</span>
+      <span class="btn-open">Открыть →</span>
     </a>
 
-    <a class="test-link-card" href="flag_continent.html">
-      <div class="test-info">
-        <span class="test-subject">География</span>
-        <span class="test-title">6. Флаги и материки</span>
+    <a href="flag_continent.html" class="test-row">
+      <div class="row-info">
+        <span class="row-subject">ГЕОГРАФИЯ</span>
+        <span class="row-title">6. Флаги и материки</span>
       </div>
-      <span class="test-arrow">Открыть &rarr;</span>
+      <span class="btn-open">Открыть →</span>
     </a>
 
-    <a class="test-link-card" href="color_the_flags.html">
-      <div class="test-info">
-        <span class="test-subject">География</span>
-        <span class="test-title">7. Цвета флагов стран мира</span>
+    <a href="color_the_flags.html" class="test-row">
+      <div class="row-info">
+        <span class="row-subject">ГЕОГРАФИЯ</span>
+        <span class="row-title">7. Цвета флагов стран мира</span>
       </div>
-      <span class="test-arrow">Открыть &rarr;</span>
+      <span class="btn-open">Открыть →</span>
     </a>
   </div>
 </div>
