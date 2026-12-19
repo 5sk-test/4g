@@ -3,307 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тест по сказке «Аленький цветочек» (15 вопросов)</title>
+<title>Литературное чтение, 4 класс — Тест: «Аленький цветочек»</title>
 <style>
   * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
-
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: #f4f5f8;
-    color: #1f2328;
-    line-height: 1.5;
-    padding: 24px 16px 60px;
+    background-color: #fdf6f8;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px 15px 60px;
   }
-
   .container {
-    max-width: 780px;
+    max-width: 800px;
     margin: 0 auto;
   }
-
-  /* Шапка теста */
   .header-card {
-    background: linear-gradient(115deg, #72186e 0%, #b8297a 52%, #e8488a 100%);
-    border-radius: 16px;
-    padding: 32px 24px 36px;
-    text-align: center;
+    background: linear-gradient(135deg, #be123c, #7e22ce);
     color: #ffffff;
-    box-shadow: 0 8px 24px rgba(138, 30, 108, 0.22);
-    margin-bottom: 20px;
+    padding: 30px 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(190, 18, 60, 0.22);
+    margin-bottom: 24px;
+    text-align: center;
   }
-
-  .badge {
+  .subject-badge {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.18);
-    padding: 5px 14px;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 16px;
     border-radius: 20px;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.2px;
-    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
   }
-
   .header-card h1 {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 700;
-    letter-spacing: -0.3px;
   }
-
-  /* Карточка входа */
-  .card {
+  .login-card {
     background: #ffffff;
+    padding: 24px;
     border-radius: 16px;
-    padding: 24px 28px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-    margin-bottom: 20px;
-    border: 1px solid #eceef2;
-  }
-
-  .start-row {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f3e8ff;
+    margin-bottom: 24px;
     display: flex;
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
     align-items: center;
   }
-
-  .input-name {
-    flex: 1;
-    height: 46px;
-    padding: 0 16px;
-    border: 1.5px solid #dce0e6;
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
     border-radius: 10px;
-    font-size: 15px;
-    color: #1f2328;
+    font-size: 16px;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s;
   }
-
-  .input-name:focus {
-    border-color: #b8297a;
-    box-shadow: 0 0 0 3px rgba(184, 41, 122, 0.12);
+  .login-card input:focus {
+    border-color: #be123c;
   }
-
-  .input-name:disabled {
-    background-color: #f9fafb;
-    color: #57606a;
-  }
-
-  .btn-start {
-    height: 46px;
-    padding: 0 26px;
-    border: none;
-    border-radius: 10px;
-    background-color: #9ba3af;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
+  .login-card input:disabled {
+    background-color: #f8fafc;
+    color: #475569;
     cursor: not-allowed;
-    transition: background-color 0.2s, transform 0.1s;
-    white-space: nowrap;
   }
-
-  .btn-start.active {
-    background-color: #9c2273;
+  .btn-primary {
+    background: linear-gradient(135deg, #be123c, #9333ea);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
   }
-
-  .btn-start.active:hover {
-    background-color: #821b60;
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
   }
-
-  .btn-start:disabled.started {
-    background-color: #9ba3af;
-    cursor: default;
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
   }
-
-  .error-hint {
-    color: #d93025;
-    font-size: 13px;
-    margin-top: 8px;
-    display: none;
+  .btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
   }
-
-  /* Блок вопросов */
-  .questions-container {
-    display: none;
+  .question-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #fce7f3;
+    margin-bottom: 18px;
+    transition: opacity 0.3s;
   }
-
+  .question-card.locked {
+    opacity: 0.7;
+  }
   .question-title {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
-    color: #1a1d20;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+    color: #0f172a;
   }
-
   .options-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-
   .option-btn {
-    width: 100%;
     text-align: left;
-    padding: 13px 16px;
-    background-color: #f7f8fa;
-    border: 1.5px solid #e5e8ed;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
     border-radius: 10px;
-    font-size: 15px;
-    color: #24292f;
+    font-size: 16px;
+    color: #1e293b;
     cursor: pointer;
-    transition: all 0.15s ease;
-    font-family: inherit;
-    line-height: 1.4;
+    transition: all 0.2s;
   }
-
   .option-btn:hover:not(:disabled) {
-    background-color: #eef1f6;
-    border-color: #cfd5df;
+    background: #fff1f2;
+    border-color: #fda4af;
   }
-
   .option-btn:disabled {
-    cursor: default;
+    cursor: not-allowed;
   }
-
   .option-btn.correct {
-    background-color: #e6f7ed;
-    border-color: #52c482;
-    color: #13522e;
-    font-weight: 500;
+    background-color: #dcfce7;
+    border-color: #22c55e;
+    color: #14532d;
+    font-weight: 600;
   }
-
   .option-btn.wrong {
-    background-color: #fdecea;
-    border-color: #e57373;
+    background-color: #fee2e2;
+    border-color: #ef4444;
     color: #7f1d1d;
+    font-weight: 600;
   }
-
-  /* Пояснение */
   .explanation {
-    display: none;
-    margin-top: 16px;
-    padding: 14px 16px;
-    background-color: #fdf6f6;
-    border-left: 4px solid #c94a5a;
-    border-radius: 0 8px 8px 0;
-    font-size: 14px;
-    color: #3b4045;
-  }
-
-  .explanation.correct-exp {
-    background-color: #f3faf6;
-    border-left-color: #38a169;
-  }
-
-  /* Блок результатов */
-  .result-card {
-    display: none;
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 32px 28px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-    border: 1px solid #eceef2;
-    margin-top: 24px;
-  }
-
-  .score-headline {
-    text-align: center;
-    font-size: 28px;
-    font-weight: 800;
-    color: #8b1e3f;
-    margin-bottom: 18px;
-  }
-
-  .progress-track {
-    width: 100%;
-    height: 14px;
-    background-color: #eaedf2;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 24px;
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 999px;
-    transition: width 0.5s ease;
-    background: linear-gradient(90deg, #1ea362 0%, #34c77b 100%);
-  }
-
-  .progress-fill.low {
-    background: linear-gradient(90deg, #1ea362 0%, #d93025 100%);
-  }
-
-  .meta-info {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #fff1f2;
+    border-left: 4px solid #be123c;
     font-size: 15px;
-    color: #24292f;
+    color: #881337;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(190, 18, 60, 0.14);
+    border: 2px solid #fda4af;
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #be123c;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #be123c, #22c55e);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 26px;
+    gap: 8px;
   }
-
-  .meta-row strong {
-    font-weight: 700;
-  }
-
   .grade-badge {
     display: inline-block;
-    padding: 3px 12px;
+    padding: 2px 10px;
     border-radius: 6px;
-    color: #ffffff;
     font-weight: 700;
-    font-size: 14px;
-    margin-left: 4px;
+    color: #ffffff;
   }
-
   .grade-5 { background-color: #16a34a; }
-  .grade-4 { background-color: #2563eb; }
+  .grade-4 { background-color: #0284c7; }
   .grade-3 { background-color: #d97706; }
   .grade-2 { background-color: #dc2626; }
-
-  .copy-wrap {
-    text-align: center;
-  }
-
   .btn-copy {
     background-color: #16a34a;
     color: #ffffff;
     border: none;
+    padding: 14px 28px;
     border-radius: 10px;
-    padding: 13px 28px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s;
   }
-
   .btn-copy:hover {
     background-color: #15803d;
-  }
-
-  .copy-status {
-    margin-top: 10px;
-    font-size: 13px;
-    color: #16a34a;
-    font-weight: 500;
-    min-height: 20px;
-  }
-
-  @media (max-width: 560px) {
-    .start-row {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .header-card h1 {
-      font-size: 21px;
-    }
-    .card {
-      padding: 20px 18px;
-    }
   }
 </style>
 </head>
@@ -311,409 +235,431 @@
 
 <div class="container">
   <div class="header-card">
-    <div class="badge">Литературное чтение &bull; С. Т. Аксаков</div>
+    <div class="subject-badge">Литературное чтение, 4 класс</div>
     <h1>Тест по сказке «Аленький цветочек» (15 вопросов)</h1>
   </div>
 
-  <div class="card">
-    <div class="start-row">
-      <input type="text" id="studentName" class="input-name" placeholder="Введите фамилию и имя ученика..." autocomplete="off">
-      <button id="startBtn" class="btn-start" onclick="startTest()">Начать тест</button>
-    </div>
-    <div id="nameError" class="error-hint">Пожалуйста, введите фамилию и имя перед началом теста.</div>
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
   </div>
 
-  <div id="questionsContainer" class="questions-container"></div>
+  <div id="questionsContainer"></div>
 
-  <div id="resultCard" class="result-card">
-    <div id="scoreHeadline" class="score-headline"></div>
-    <div class="progress-track">
-      <div id="progressFill" class="progress-fill"></div>
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 15 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
     </div>
-    <div class="meta-info">
-      <div class="meta-row"><strong>Ученик:</strong> <span id="resStudent"></span></div>
-      <div class="meta-row"><strong>Рекомендуемая оценка:</strong> <span id="resGrade" class="grade-badge"></span></div>
-      <div class="meta-row"><strong>Дата и время завершения:</strong> <span id="resDate"></span></div>
-    </div>
-    <div class="copy-wrap">
-      <button class="btn-copy" onclick="copyResult()">Скопировать результат для отправки</button>
-      <div id="copyStatus" class="copy-status"></div>
-    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
   </div>
 </div>
 
 <script>
-const quizData = [
-  {
-    q: "1. Кто записал и опубликовал сказку «Аленький цветочек», услышанную в детстве от ключницы Пелагеи?",
-    options: [
-      "А) Александр Сергеевич Пушкин",
-      "Б) Пётр Павлович Ершов",
-      "В) Сергей Тимофеевич Аксаков",
-      "Г) Владимир Фёдорович Одоевский"
-    ],
-    correct: 2,
-    explanation: "Сказку «Аленький цветочек» записал и издал русский писатель Сергей Тимофеевич Аксаков, услышавший её в детстве от ключницы Пелагеи."
-  },
-  {
-    q: "2. Сколько дочерей было у главного героя сказки — честного купца?",
-    options: [
-      "А) Три дочери",
-      "Б) Две дочери",
-      "В) Четыре дочери",
-      "Г) Пять дочерей"
-    ],
-    correct: 0,
-    explanation: "У богатого и честного купца было три дочери, и все три были красавицами писаными, а меньшая дочь была лучше всех."
-  },
-  {
-    q: "3. Какой гостинец попросила привезти старшая дочь купца?",
-    options: [
-      "А) Туалет из хрусталя восточного",
-      "Б) Золотой венец из самоцветных камней",
-      "В) Аленький цветочек",
-      "Г) Перстень с крупным изумрудом"
-    ],
-    correct: 1,
-    explanation: "Старшая дочь попросила привезти ей золотой венец из камней самоцветных, от которого был бы свет как от полного месяца."
-  },
-  {
-    q: "4. Что пожелала получить в подарок средняя купеческая дочь?",
-    options: [
-      "А) Шёлковое платье, расшитое жемчугом",
-      "Б) Золотую шкатулку с музыкой",
-      "В) Туалет из хрусталя восточного, цельного",
-      "Г) Ожерелье из морского жемчуга"
-    ],
-    correct: 2,
-    explanation: "Средняя дочь попросила привезти туалет (зеркало) из хрусталя восточного, цельного, беспорочного, глядя в который не старела бы красота девичья."
-  },
-  {
-    q: "5. Какой подарок попросила младшая, любимая дочь купца?",
-    options: [
-      "А) Жар-птицу в золотой клетке",
-      "Б) Аленький цветочек, краше которого нет на белом свете",
-      "В) Волшебное блюдечко с наливным яблочком",
-      "Г) Серебряный гребень"
-    ],
-    correct: 1,
-    explanation: "Младшая дочь попросила привезти ей аленький цветочек, которого краше не было бы на белом свете."
-  },
-  {
-    q: "6. Как купец попал на чудесный необитаемый остров?",
-    options: [
-      "А) Его корабль прибило туда сильной бурей",
-      "Б) Он отбился от каравана в дремучем лесу, спасаясь от разбойников",
-      "В) Купил карту у заморского звездочёта",
-      "Г) Переплыл море на рыбацкой лодке"
-    ],
-    correct: 1,
-    explanation: "В пути на купеческий караван напали разбойники; купец бросил товары, бежал в дремучий лес и вышел к богатому дворцу на чудесном острове."
-  },
-  {
-    q: "7. Что произошло сразу после того, как купец сорвал аленький цветочек?",
-    options: [
-      "А) Дворец исчез в густом тумане",
-      "Б) Ударила молния, задрожала земля и явился зверь лесной, чудо морское",
-      "В) Прилетели чёрные вороны и унесли цветок",
-      "Г) Купец погрузился в волшебный сон"
-    ],
-    correct: 1,
-    explanation: "В тот же миг без туч блеснула молния, ударил гром, земля зашаталась, и перед купцом появился страшный хозяин дворца — зверь лесной, чудо морское."
-  },
-  {
-    q: "8. Какое условие поставил хозяин дворца, чтобы сохранить купцу жизнь?",
-    options: [
-      "А) Отдать половину всех купеческих кораблей и товаров",
-      "Б) Вернуться через три дня или прислать вместо себя одну из дочерей по её доброй воле",
-      "В) Построить для чудища новый мраморный дворец",
-      "Г) Никому не рассказывать о чудесном острове"
-    ],
-    correct: 1,
-    explanation: "Зверь лесной велел купцу вернуться через три дня и три ночи либо прислать вместо себя одну из дочерей, если та согласится поехать по своей доброй воле."
-  },
-  {
-    q: "9. С помощью какого волшебного предмета купец мгновенно вернулся домой с аленьким цветочком?",
-    options: [
-      "А) Ковра-самолёта",
-      "Б) Золотого перстня",
-      "В) Сапог-скороходов",
-      "Г) Серебряного колокольчика"
-    ],
-    correct: 1,
-    explanation: "Хозяин дворца дал купцу золотой перстень: кто наденет его на правый мизинец, тотчас очутится там, где пожелает."
-  },
-  {
-    q: "10. Кто из дочерей согласился отправиться во дворец к лесному чудищу?",
-    options: [
-      "А) Старшая дочь",
-      "Б) Средняя дочь",
-      "В) Младшая дочь",
-      "Г) Все три дочери поехали вместе"
-    ],
-    correct: 2,
-    explanation: "Старшая и средняя дочери отказались выручать отца, и только меньшая дочь по доброй воле взяла перстень, чтобы спасти батюшку."
-  },
-  {
-    q: "11. Как хозяин дворца общался с младшей дочерью в первые дни её жизни на острове?",
-    options: [
-      "А) Сразу явился к ней в обличье прекрасного юноши",
-      "Б) Писал ей огненными словесами на мраморной стене, а потом говорил ласковым голосом невидимо",
-      "В) Передавал письма через говорящего попугая",
-      "Г) Приходил только в полночь при свете свечей"
-    ],
-    correct: 1,
-    explanation: "Сначала зверь лесной общался с девушкой огненными письменами на стене, затем тихим и ласковым голосом, не показываясь на глаза, чтобы не испугать её."
-  },
-  {
-    q: "12. Почему младшая дочь попросила отпустить её на время в отцовский дом?",
-    options: [
-      "А) Ей наскучила жизнь в уединённом дворце",
-      "Б) Ей приснился вещий сон, что батюшка её нездоров и тоскует",
-      "В) Она хотела показать сёстрам свои наряды",
-      "Г) У неё закончились нитки для вышивания"
-    ],
-    correct: 1,
-    explanation: "Младшая дочь увидела во сне, что её отец болен, и упросила доброго хозяина отпустить её на три дня и три ночи проведать родных."
-  },
-  {
-    q: "13. На какой срок хозяин дворца отпустил девушку погостить к отцу и сёстрам?",
-    options: [
-      "А) На трое суток (три дня и три ночи)",
-      "Б) На одну неделю",
-      "В) На один месяц",
-      "Г) До первого снега"
-    ],
-    correct: 0,
-    explanation: "Зверь лесной отпустил девушку ровно на три дня и три ночи, предупредив, что если она не вернётся в срок, он умрёт с тоски."
-  },
-  {
-    q: "14. Как старшие сёстры помешали младшей сестре вернуться во дворец вовремя?",
-    options: [
-      "А) Спрятали волшебный золотой перстень",
-      "Б) Перевели все часы в доме на час назад",
-      "В) Заперли её в светлице на замок",
-      "Г) Выбросили аленький цветочек в колодец"
-    ],
-    correct: 1,
-    explanation: "Из зависти старшие сёстры перевели все часы в доме на целый час назад, поэтому младшая дочь надела перстень слишком поздно."
-  },
-  {
-    q: "15. Как разрушилось заклятие, превратившее прекрасного принца в лесное чудище?",
-    options: [
-      "А) Она обняла его и искренне сказала, что любит его как жениха желанного, несмотря на страшный облик",
-      "Б) Младшая дочь сбрызнула чудище росой с лепестков аленького цветочка",
-      "В) Купец сломал волшебный золотой перстень",
-      "Г) Девушка трижды обошла вокруг чудесного дворца на рассвете"
-    ],
-    correct: 0,
-    explanation: "Злая волшебница заколдовала принца до тех пор, пока красная девица не полюбит его в образе страшного чудища и не пожелает стать его женой. Искренняя любовь младшей дочери сняла чары."
-  }
-];
+(function() {
+  var STORAGE_KEY = "LIT_READ_4_ALENKIY_CVETOCHEK_TEST_V1";
 
-let answeredCount = 0;
-let score = 0;
-let testStarted = false;
-let studentFullName = "";
-let formattedFinishTime = "";
-let gradeText = "";
+  var questions = [
+    {
+      q: "1. Кто записал и опубликовал сказку «Аленький цветочек», услышанную в детстве от ключницы Пелагеи?",
+      options: [
+        "А) Александр Сергеевич Пушкин",
+        "Б) Пётр Павлович Ершов",
+        "В) Сергей Тимофеевич Аксаков",
+        "Г) Владимир Фёдорович Одоевский"
+      ],
+      correct: 2,
+      explanation: "Пояснение: Сказку «Аленький цветочек» записал и издал русский писатель Сергей Тимофеевич Аксаков, услышавший её в детстве от ключницы Пелагеи."
+    },
+    {
+      q: "2. Сколько дочерей было у главного героя сказки — честного купца?",
+      options: [
+        "А) Три дочери",
+        "Б) Две дочери",
+        "В) Четыре дочери",
+        "Г) Пять дочерей"
+      ],
+      correct: 0,
+      explanation: "Пояснение: У купца было три дочери, и каждую из них он спросил, какой гостинец привезти из дальних стран."
+    },
+    {
+      q: "3. Какой гостинец попросила привезти старшая дочь купца?",
+      options: [
+        "А) Тувалет из хрусталя восточного",
+        "Б) Аленький цветочек",
+        "В) Перстень с самоцветами",
+        "Г) Золотой венец из самоцветных камней"
+      ],
+      correct: 3,
+      explanation: "Пояснение: Старшая дочь попросила золотой венец из камней самоцветных, от которого было бы светло, как днём."
+    },
+    {
+      q: "4. Что пожелала получить в подарок средняя дочь?",
+      options: [
+        "А) Шёлковое платье",
+        "Б) Тувалет из хрусталя восточного",
+        "В) Золотой венец",
+        "Г) Волшебную шкатулку"
+      ],
+      correct: 1,
+      explanation: "Пояснение: Средняя дочь попросила зеркало (тувалет) из хрусталя восточного, глядя в которое человек не стареет и красота его прибавляется."
+    },
+    {
+      q: "5. О чём попросила отца любимая младшая дочь?",
+      options: [
+        "А) Привезти райскую птицу в золотой клетке",
+        "Б) Привезти самоцветное ожерелье",
+        "В) Привезти жемчужную диадему",
+        "Г) Привезти аленький цветочек, краше которого нет на белом свете"
+      ],
+      correct: 3,
+      explanation: "Пояснение: Младшая дочь увидела цветок во сне и попросила отца привезти ей именно этот аленький цветочек."
+    },
+    {
+      q: "6. Где купец нашёл волшебный аленький цветочек?",
+      options: [
+        "А) На зелёном пригорке в саду при богатом дворце на необитаемом острове",
+        "Б) На городском базаре в заморском царстве",
+        "В) В дремучем лесу у старой избушки",
+        "Г) На вершине высокой ледяной горы"
+      ],
+      correct: 0,
+      explanation: "Пояснение: Спасаясь от разбойников в дремучем лесу, купец вышел к роскошному дворцу, в саду которого рос заветный аленький цветочек."
+    },
+    {
+      q: "7. Что случилось сразу после того, как купец сорвал аленький цветочек?",
+      options: [
+        "А) Дворец мгновенно исчез",
+        "Б) Сверкнула молния, ударил гром, и перед купцом явился зверь лесной, чудо морское",
+        "В) Запели райские птицы и забили фонтаны",
+        "Г) Появилась добрая фея и подарила купцу сундук золота"
+      ],
+      correct: 1,
+      explanation: "Пояснение: Как только купец сорвал цветок, раздался страшный гром и появился хозяин дворца — чудище лесное."
+    },
+    {
+      q: "8. Какое условие поставило чудище купцу, чтобы сохранить ему жизнь?",
+      options: [
+        "А) Отдать половину всех своих богатств",
+        "Б) Навсегда остаться служить во дворце",
+        "В) Чтобы одна из дочерей по своей доброй воле приехала жить во дворец вместо отца",
+        "Г) Посадить в саду сто новых роз"
+      ],
+      correct: 2,
+      explanation: "Пояснение: Чудище отпустило купца проститься с семьёй, но потребовало, чтобы через три дня он вернулся сам или прислал вместо себя одну из дочерей по её доброй воле."
+    },
+    {
+      q: "9. С помощью какого волшебного предмета можно было мгновенно перенестись во дворец к чудищу и обратно домой?",
+      options: [
+        "А) Ковра-самолёта",
+        "Б) Золотого перстня",
+        "В) Волшебного клубочка",
+        "Г) Серебряного зеркальца"
+      ],
+      correct: 1,
+      explanation: "Пояснение: Чудище дало купцу золотой перстень: кто наденет его на правый мизинец, тот в ту же секунду окажется в нужном месте."
+    },
+    {
+      q: "10. Кто из дочерей согласился отправиться во дворец к лесному чудищу, чтобы спасти отца?",
+      options: [
+        "А) Старшая дочь",
+        "Б) Средняя дочь",
+        "В) Все три сестры поехали вместе",
+        "Г) Младшая дочь"
+      ],
+      correct: 3,
+      explanation: "Пояснение: Старшие сёстры отказались ехать, а младшая дочь решила спасти отца, из-за подарка для которой случилась беда."
+    },
+    {
+      q: "11. Как хозяин дворца общался с младшей дочерью купца в первое время её жизни во дворце?",
+      options: [
+        "А) Писал ей огненными буквами на стене дворца",
+        "Б) Присылал ей письма с голубями",
+        "В) Разговаривал через золотое зеркало",
+        "Г) Передавал приказы через невидимых слуг"
+      ],
+      correct: 0,
+      explanation: "Пояснение: Поначалу чудище боялось напугать девушку своим видом, поэтому общалось с ней с помощью огненных букв, появлявшихся на белом мраморе."
+    },
+    {
+      q: "12. Почему младшая дочь попросила у чудища разрешения ненадолго навестить отца и сестёр?",
+      options: [
+        "А) Ей наскучила жизнь во дворце",
+        "Б) Она хотела забрать свои старые наряды",
+        "В) Она увидела во сне, что её отец заболел от тоски",
+        "Г) Её позвали на свадьбу старшей сестры"
+      ],
+      correct: 2,
+      explanation: "Пояснение: Девушке приснился вещий сон о том, что батюшка её тяжело болен и тоскует по ней."
+    },
+    {
+      q: "13. На какой срок чудище отпустило девушку домой?",
+      options: [
+        "А) На трое суток (три дня и три ночи)",
+        "Б) На одну неделю",
+        "В) На один месяц",
+        "Г) На один день до заката солнца"
+      ],
+      correct: 0,
+      explanation: "Пояснение: Чудище отпустило девушку ровно на три дня и три ночи, предупредив, что если она не вернётся вовремя, оно умрёт с тоски."
+    },
+    {
+      q: "14. Что сделали старшие сёстры, чтобы младшая сестра опоздала вернуться к чудищу?",
+      options: [
+        "А) Спрятали волшебный золотой перстень",
+        "Б) Перевели все часы в доме на час назад",
+        "В) Заперли её в светлице на замок",
+        "Г) Уговорили отца не отпускать её"
+      ],
+      correct: 1,
+      explanation: "Пояснение: Завидуя богатству и счастью младшей сестры, старшие сёстры перевели все часы в доме на час назад, но сердце подсказало девушке, что время вышло."
+    },
+    {
+      q: "15. Как разрушилось заклятие, превратившее прекрасного принца в лесное чудище?",
+      options: [
+        "А) Младшая дочь сбрызнула чудище росой с лепестков аленького цветочка",
+        "Б) Купец сломал волшебный золотой перстень",
+        "В) Она обняла его и искренне сказала, что любит его как жениха желанного, несмотря на страшный облик",
+        "Г) Девушка трижды обошла вокруг чудесного дворца на рассвете"
+      ],
+      correct: 2,
+      explanation: "Пояснение: Злая волшебница заколдовала принца до тех пор, пока красная девица не полюбит его в образе страшного чудища и не пожелает стать его женой. Искренняя любовь младшей дочери сняла чары."
+    }
+  ];
 
-const nameInput = document.getElementById("studentName");
-const startBtn = document.getElementById("startBtn");
-const nameError = document.getElementById("nameError");
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    answers: {},
+    finishedAt: ""
+  };
 
-nameInput.addEventListener("input", function() {
-  if (testStarted) return;
-  if (this.value.trim().length >= 2) {
-    startBtn.classList.add("active");
-    nameError.style.display = "none";
-  } else {
-    startBtn.classList.remove("active");
-  }
-});
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
 
-nameInput.addEventListener("keydown", function(e) {
-  if (e.key === "Enter" && !testStarted) {
-    startTest();
-  }
-});
-
-function startTest() {
-  if (testStarted) return;
-  const val = nameInput.value.trim();
-  if (val.length < 2) {
-    nameError.style.display = "block";
-    nameInput.focus();
-    return;
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
   }
 
-  studentFullName = val;
-  testStarted = true;
-  nameInput.disabled = true;
-  startBtn.disabled = true;
-  startBtn.classList.remove("active");
-  startBtn.classList.add("started");
-  nameError.style.display = "none";
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
 
-  renderQuestions();
-  document.getElementById("questionsContainer").style.display = "block";
-}
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    resultBanner.textContent = "0 из " + questions.length + " (0%)";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var card = document.createElement("div");
+      card.className = "question-card" + (!state.started ? " locked" : "");
+      card.id = "q-card-" + i;
 
-function renderQuestions() {
-  const container = document.getElementById("questionsContainer");
-  container.innerHTML = "";
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = item.q;
+      card.appendChild(title);
 
-  quizData.forEach((item, qIndex) => {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.id = "q-card-" + qIndex;
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options-list";
 
-    const title = document.createElement("div");
-    title.className = "question-title";
-    title.textContent = item.q;
-    card.appendChild(title);
+      var hasAnswer = state.answers.hasOwnProperty(i);
+      var chosenIdx = hasAnswer ? state.answers[i] : -1;
 
-    const optionsList = document.createElement("div");
-    optionsList.className = "options-list";
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = item.options[j];
+        btn.disabled = !state.started || state.finished || hasAnswer;
 
-    item.options.forEach((optText, oIndex) => {
-      const btn = document.createElement("button");
-      btn.className = "option-btn";
-      btn.textContent = optText;
-      btn.onclick = () => selectAnswer(qIndex, oIndex);
-      optionsList.appendChild(btn);
-    });
+        if (hasAnswer) {
+          if (j === item.correct) {
+            btn.classList.add("correct");
+          } else if (j === chosenIdx) {
+            btn.classList.add("wrong");
+          }
+        }
 
-    card.appendChild(optionsList);
+        (function(qIndex, optIndex) {
+          btn.addEventListener("click", function() {
+            handleAnswer(qIndex, optIndex);
+          });
+        })(i, j);
 
-    const exp = document.createElement("div");
-    exp.className = "explanation";
-    exp.id = "exp-" + qIndex;
-    exp.textContent = "Пояснение: " + item.explanation;
-    card.appendChild(exp);
+        optsWrap.appendChild(btn);
+      }
 
-    container.appendChild(card);
+      card.appendChild(optsWrap);
+
+      var exp = document.createElement("div");
+      exp.className = "explanation" + (hasAnswer ? " visible" : "");
+      exp.textContent = item.explanation;
+      card.appendChild(exp);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function handleAnswer(qIndex, optIndex) {
+    if (!state.started || state.finished || state.answers.hasOwnProperty(qIndex)) {
+      return;
+    }
+    state.answers[qIndex] = optIndex;
+    if (Object.keys(state.answers).length === questions.length) {
+      state.finished = true;
+      var now = new Date();
+      var dd = String(now.getDate()).padStart(2, "0");
+      var mm = String(now.getMonth() + 1).padStart(2, "0");
+      var yyyy = now.getFullYear();
+      var hh = String(now.getHours()).padStart(2, "0");
+      var min = String(now.getMinutes()).padStart(2, "0");
+      state.finishedAt = dd + "." + mm + "." + yyyy + " в " + hh + ":" + min;
+    }
+    saveState();
+    renderQuestions();
+    if (state.finished) {
+      renderResult();
+    }
+  }
+
+  function getGradeInfo(percent) {
+    if (percent >= 85) {
+      return { grade: "5 (Отлично)", cls: "grade-5" };
+    } else if (percent >= 70) {
+      return { grade: "4 (Хорошо)", cls: "grade-4" };
+    } else if (percent >= 50) {
+      return { grade: "3 (Удовлетворительно)", cls: "grade-3" };
+    } else {
+      return { grade: "2 (Нужно перечитать сказку)", cls: "grade-2" };
+    }
+  }
+
+  function calculateScore() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.answers[i] === questions[i].correct) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  function renderResult() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    resultBanner.textContent = score + " из " + total + " (" + percent + "%)";
+    progressBar.style.width = percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Рекомендуемая оценка:</strong> <span class=\"grade-badge " + gradeInfo.cls + "\">" + gradeInfo.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + escapeHtml(state.finishedAt) + "</div>";
+
+    resultCard.classList.add("visible");
+    resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  startBtn.addEventListener("click", function() {
+    var name = studentInput.value.trim();
+    if (!name) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#e2e8f0";
+    state.studentName = name;
+    state.started = true;
+    saveState();
+
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
   });
-}
 
-function selectAnswer(qIndex, selectedIndex) {
-  const card = document.getElementById("q-card-" + qIndex);
-  const buttons = card.querySelectorAll(".option-btn");
-  if (buttons[0].disabled) return;
+  copyBtn.addEventListener("click", function() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
 
-  const correctIndex = quizData[qIndex].correct;
-  const isCorrect = selectedIndex === correctIndex;
+    var report =
+      "Тест по литературному чтению (4 класс): «Аленький цветочек»\n" +
+      "Ученик: " + state.studentName + "\n" +
+      "Результат: " + score + " из " + total + " (" + percent + "%)\n" +
+      "Оценка: " + gradeInfo.grade + "\n" +
+      "Дата завершения: " + state.finishedAt;
 
-  buttons.forEach((btn, idx) => {
-    btn.disabled = true;
-    if (idx === correctIndex) {
-      btn.classList.add("correct");
-    } else if (idx === selectedIndex && !isCorrect) {
-      btn.classList.add("wrong");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        var oldText = copyBtn.textContent;
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = oldText;
+        }, 2000);
+      }).catch(function() {
+        fallbackCopy(report);
+      });
+    } else {
+      fallbackCopy(report);
     }
   });
 
-  const exp = document.getElementById("exp-" + qIndex);
-  if (isCorrect) {
-    score++;
-    exp.classList.add("correct-exp");
-  }
-  exp.style.display = "block";
-
-  answeredCount++;
-  if (answeredCount === quizData.length) {
-    showResults();
-  }
-}
-
-function showResults() {
-  const total = quizData.length;
-  const percent = Math.round((score / total) * 100);
-
-  const now = new Date();
-  const dd = String(now.getDate()).padStart(2, "0");
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  const yyyy = now.getFullYear();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const min = String(now.getMinutes()).padStart(2, "0");
-  formattedFinishTime = `${dd}.${mm}.${yyyy} в ${hh}:${min}`;
-
-  let gradeClass = "grade-2";
-  if (percent >= 85) {
-    gradeText = "5 (Отлично!)";
-    gradeClass = "grade-5";
-  } else if (percent >= 70) {
-    gradeText = "4 (Хорошо)";
-    gradeClass = "grade-4";
-  } else if (percent >= 50) {
-    gradeText = "3 (Удовлетворительно)";
-    gradeClass = "grade-3";
-  } else {
-    gradeText = "2 (Нужно перечитать сказку)";
-    gradeClass = "grade-2";
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      var oldText = copyBtn.textContent;
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = oldText;
+      }, 2000);
+    } catch (e) {}
+    document.body.removeChild(ta);
   }
 
-  document.getElementById("scoreHeadline").textContent = `${score} из ${total} (${percent}%)`;
-
-  const fill = document.getElementById("progressFill");
-  fill.style.width = percent + "%";
-  if (percent < 50) {
-    fill.classList.add("low");
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
   }
-
-  document.getElementById("resStudent").textContent = studentFullName;
-  const gradeEl = document.getElementById("resGrade");
-  gradeEl.textContent = gradeText;
-  gradeEl.className = "grade-badge " + gradeClass;
-  document.getElementById("resDate").textContent = formattedFinishTime;
-
-  const resultCard = document.getElementById("resultCard");
-  resultCard.style.display = "block";
-  resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function copyResult() {
-  const total = quizData.length;
-  const percent = Math.round((score / total) * 100);
-  const summaryText =
-    `Тест по сказке «Аленький цветочек»
-` +
-    `Ученик: ${studentFullName}
-` +
-    `Результат: ${score} из ${total} (${percent}%)
-` +
-    `Рекомендуемая оценка: ${gradeText}
-` +
-    `Дата и время завершения: ${formattedFinishTime}`;
-
-  const statusEl = document.getElementById("copyStatus");
-
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(summaryText).then(() => {
-      statusEl.textContent = "Результат скопирован! Теперь его можно вставить в сообщение учителю.";
-    }).catch(() => {
-      fallbackCopy(summaryText, statusEl);
-    });
-  } else {
-    fallbackCopy(summaryText, statusEl);
+  renderQuestions();
+  if (state.finished) {
+    renderResult();
   }
-}
-
-function fallbackCopy(text, statusEl) {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand("copy");
-    statusEl.textContent = "Результат скопирован! Теперь его можно вставить в сообщение учителю.";
-  } catch (err) {
-    statusEl.textContent = "Не удалось скопировать автоматически. Выделите текст выше вручную.";
-  }
-  document.body.removeChild(ta);
-}
+})();
 </script>
 </body>
 </html>
