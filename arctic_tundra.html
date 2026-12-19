@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Окружающий мир, 4 класс — Тест: «Арктические пустыни и тундра»</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #f0f7ff;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px 15px 60px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #ffffff;
+    padding: 30px 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.22);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 27px;
+    font-weight: 700;
+  }
+  .login-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #bae6fd;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus {
+    border-color: #0284c7;
+  }
+  .login-card input:disabled {
+    background-color: #f8fafc;
+    color: #475569;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .question-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0f2fe;
+    margin-bottom: 18px;
+    transition: opacity 0.3s;
+  }
+  .question-card.locked {
+    opacity: 0.7;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+  }
+  .option-btn:disabled {
+    cursor: not-allowed;
+  }
+  .option-btn.correct {
+    background-color: #dcfce7;
+    border-color: #22c55e;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-btn.wrong {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    font-weight: 600;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    font-size: 15px;
+    color: #0c4a6e;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.14);
+    border: 2px solid #7dd3fc;
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0284c7;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #22c55e);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .grade-5 { background-color: #16a34a; }
+  .grade-4 { background-color: #0284c7; }
+  .grade-3 { background-color: #d97706; }
+  .grade-2 { background-color: #dc2626; }
+  .btn-copy {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-copy:hover {
+    background-color: #15803d;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">Окружающий мир • 4 класс</div>
+    <h1>Тест: «Арктические пустыни и тундра»</h1>
+  </div>
+
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 16 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "okr_mir_4klass_arctic_tundra_16q_v1";
+
+  var questions = [{"q": "1. Где расположена зона арктических пустынь?", "options": ["А) На островах Северного Ледовитого океана", "Б) Вдоль побережья Чёрного и Азовского морей", "В) В центральной части Восточно-Европейской равнины"], "correct": 0, "explanation": "Зона арктических пустынь расположена на островах Северного Ледовитого океана (Земля Франца-Иосифа, Новая Земля, Северная Земля, Новосибирские острова, остров Врангеля)."}, {"q": "2. Что такое полярная ночь в Арктике?", "options": ["А) Когда солнце не появляется над горизонтом несколько месяцев подряд", "Б) Когда солнце светит 24 часа в сутки и не заходит за горизонт", "В) Когда ночь длится ровно 12 часов"], "correct": 0, "explanation": "Полярная ночь — это время зимой, когда солнце месяцами не поднимается над горизонтом и царит темнота, которую освещают только луна, звёзды и полярные сияния."}, {"q": "3. Какая температура воздуха бывает зимой в зоне арктических пустынь?", "options": ["А) Около -10...-15 градусов", "Б) До -50...-60 градусов мороза", "В) Около 0 градусов"], "correct": 1, "explanation": "Зима в Арктике очень суровая: температура опускается до -50...-60 °C, дуют сильные ветры и бушуют метели."}, {"q": "4. Какие растения можно встретить на каменистых участках арктических пустынь, свободных от льда?", "options": ["А) Высокие сосны и ели", "Б) Лишайники, мхи и полярные маки", "В) Ковыль, тюльпаны и полынь"], "correct": 1, "explanation": "К суровым условиям Арктики приспособились только неприхотливые растения: накипные лишайники, мхи и редкие полярные маки."}, {"q": "5. Чем питаются почти все животные арктических пустынь?", "options": ["А) Ягодами и орехами", "Б) Морской рыбой и другими обитателями моря", "В) Корой деревьев и кустарников"], "correct": 1, "explanation": "На суше в Арктике почти нет пищи, поэтому жизнь всех арктических животных (белых медведей, моржей, тюленей, морских птиц) связана с морем и рыбой."}, {"q": "6. Что такое «птичьи базары» на скалистых берегах Арктики?", "options": ["А) Огромные шумные скопления морских птиц (кайр, тупиков, чаек) на скалах летом", "Б) Места, где люди продают домашних птиц", "В) Тёплые пещеры, где птицы зимуют"], "correct": 0, "explanation": "Летом на прибрежных скалах Арктики собираются тысячи морских птиц (кайры, тупики, гагарки, чайки), которые выводят там птенцов."}, {"q": "7. Как белый медведь приспособился к жизни среди льдов и ледяной воды?", "options": ["А) У него густой белый мех, толстый слой подкожного жира и широкие лапы с перепонками для плавания", "Б) Он впадает в спячку на всю полярную ночь", "В) Осенью он уходит зимовать в тайгу"], "correct": 0, "explanation": "Густой белый мех делает медведя незаметным на снегу, толстый слой жира защищает от холода, а широкие лапы помогают уверенно ходить по льду и отлично плавать."}, {"q": "8. Чем тюлень отличается от моржа?", "options": ["А) У тюленя нет длинных бивней, а у моржа есть два мощных клыка-бивня", "Б) Тюлень живёт только на суше, а морж — только в воде", "В) Тюлень питается травой, а морж — рыбой"], "correct": 0, "explanation": "Моржи гораздо крупнее тюленей и имеют длинные мощные бивни, которыми они помогают себе выбираться на льдины и защищаются от врагов."}, {"q": "9. Где расположена природная зона тундры?", "options": ["А) Южнее зоны арктических пустынь, вдоль побережья северных морей", "Б) Между тайгой и степью", "В) На юге России у Кавказских гор"], "correct": 0, "explanation": "Тундра протянулась с запада на восток вдоль побережья морей Северного Ледовитого океана — южнее арктических пустынь и севернее лесов."}, {"q": "10. Почему в тундре летом образуется много болот и озёр, хотя осадков выпадает мало?", "options": ["А) Из-за многолетней мерзлоты, которая не пропускает талую воду вглубь земли, и слабого испарения", "Б) Потому что летом в тундре каждый день идут тропические ливни", "В) Потому что реки выходят из берегов из-за приливов"], "correct": 0, "explanation": "Летом почва оттаивает лишь на небольшую глубину, а ниже лежит слой многолетней мерзлоты. Вода не может просочиться вниз и почти не испаряется в прохладном воздухе, поэтому образуются болота и озёра."}, {"q": "11. Почему растения тундры (карликовая берёза, полярная ива, брусника, голубика) низкорослые и стелются по земле?", "options": ["А) Так им легче укрыться под снегом от ледяных ветров и использовать тепло у самой поверхности почвы", "Б) Потому что в тундре слишком жарко и мало влаги", "В) Их объедают белые медведи"], "correct": 0, "explanation": "У самой земли ветры слабее, почва лучше прогревается летом, а зимой невысокие кустарнички полностью укрываются снегом, как одеялом."}, {"q": "12. Какое растение тундры служит главным кормом для северных оленей зимой?", "options": ["А) Ягель (олений мох)", "Б) Ковыль", "В) Полярный мак"], "correct": 0, "explanation": "Ягель («олений мох») — это ветвистый лишайник, который северные олени выкапывают копытами из-под снега всю зиму."}, {"q": "13. Как северный олень приспособлен к жизни в тундре?", "options": ["А) У него густой мех и широкие раздвоенные копыта, которые не проваливаются в снег и позволяют разгребать его до ягеля", "Б) Он умеет лазать по деревьям и запасать орехи", "В) На зиму он сбрасывает шерсть и впадает в спячку"], "correct": 0, "explanation": "Широкие копыта северного оленя работают как снегоступы и лопаты одновременно, а плотный мех с полыми волосками отлично удерживает тепло."}, {"q": "14. Какие животные постоянно живут в тундре круглый год (не улетают на зиму на юг)?", "options": ["А) Песец, лемминг, белая сова и белая куропатка", "Б) Гуси, утки, лебеди и журавли", "В) Суслики, тушканчики и степные орлы"], "correct": 0, "explanation": "Гуси, утки и лебеди прилетают в тундру только на лето, а песец, лемминг, белая сова и белая куропатка остаются зимовать в тундре."}, {"q": "15. Какое основное занятие коренных народов тундры (ненцев, чукчей, хантов, саамов)?", "options": ["А) Оленеводство, рыболовство и охота", "Б) Выращивание пшеницы, кукурузы и подсолнечника", "В) Садоводство и виноградарство"], "correct": 0, "explanation": "Из-за сурового климата и многолетней мерзлоты земледелием в тундре заниматься нельзя, поэтому главное занятие коренных жителей — оленеводство."}, {"q": "16. Какой экологический вред чаще всего наносит природе тундры деятельность человека?", "options": ["А) Повреждение тонкого почвенного слоя гусеницами вездеходов, загрязнение при добыче нефти и газа, браконьерство", "Б) Вырубка густых широколиственных лесов", "В) Осушение солёных морей"], "correct": 0, "explanation": "Почвенный покров тундры очень раним: следы от тяжёлых вездеходов не зарастают десятилетиями, а разливы нефти и браконьерство губительны для животных и ягеля."}];
+
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    answers: {},
+    finishedAt: ""
+  };
+
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var card = document.createElement("div");
+      card.className = "question-card" + (!state.started ? " locked" : "");
+      card.id = "q-card-" + i;
+
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = item.q;
+      card.appendChild(title);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options-list";
+
+      var hasAnswer = state.answers.hasOwnProperty(i);
+      var chosenIdx = hasAnswer ? state.answers[i] : -1;
+
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = item.options[j];
+        btn.disabled = !state.started || state.finished || hasAnswer;
+
+        if (hasAnswer) {
+          if (j === item.correct) {
+            btn.classList.add("correct");
+          } else if (j === chosenIdx) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        (function(qIndex, optIndex) {
+          btn.addEventListener("click", function() {
+            handleAnswer(qIndex, optIndex);
+          });
+        })(i, j);
+
+        optsWrap.appendChild(btn);
+      }
+
+      card.appendChild(optsWrap);
+
+      var exp = document.createElement("div");
+      exp.className = "explanation" + (hasAnswer ? " visible" : "");
+      exp.id = "q-exp-" + i;
+      exp.textContent = "Пояснение: " + item.explanation;
+      card.appendChild(exp);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function handleAnswer(qIndex, optIndex) {
+    if (!state.started || state.finished || state.answers.hasOwnProperty(qIndex)) {
+      return;
+    }
+
+    state.answers[qIndex] = optIndex;
+
+    var card = document.getElementById("q-card-" + qIndex);
+    var buttons = card.querySelectorAll(".option-btn");
+    var correctIdx = questions[qIndex].correct;
+
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].disabled = true;
+      if (j === correctIdx) {
+        buttons[j].classList.add("correct");
+      } else if (j === optIndex) {
+        buttons[j].classList.add("wrong");
+      }
+    }
+
+    var exp = document.getElementById("q-exp-" + qIndex);
+    exp.classList.add("visible");
+
+    if (Object.keys(state.answers).length === questions.length) {
+      state.finished = true;
+      state.finishedAt = formatDateTime(new Date());
+      saveState();
+      showResults();
+    } else {
+      saveState();
+    }
+  }
+
+  function formatDateTime(date) {
+    var d = String(date.getDate()).padStart(2, "0");
+    var m = String(date.getMonth() + 1).padStart(2, "0");
+    var y = date.getFullYear();
+    var hh = String(date.getHours()).padStart(2, "0");
+    var mm = String(date.getMinutes()).padStart(2, "0");
+    return d + "." + m + "." + y + " в " + hh + ":" + mm;
+  }
+
+  function calculateScore() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.answers[i] === questions[i].correct) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  function getGradeInfo(percent) {
+    if (percent >= 85) {
+      return { grade: "5 (Отлично)", cls: "grade-5" };
+    }
+    if (percent >= 70) {
+      return { grade: "4 (Хорошо)", cls: "grade-4" };
+    }
+    if (percent >= 50) {
+      return { grade: "3 (Удовлетворительно)", cls: "grade-3" };
+    }
+    return { grade: "2 (Нужно повторить тему)", cls: "grade-2" };
+  }
+
+  function showResults() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    resultBanner.textContent = score + " из " + total + " (" + percent + "%)";
+    progressBar.style.width = percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Рекомендуемая оценка:</strong> <span class='grade-badge " + gradeInfo.cls + "'>" + gradeInfo.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + state.finishedAt + "</div>";
+
+    resultCard.classList.add("visible");
+    resultCard.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  startBtn.addEventListener("click", function() {
+    if (state.started) {
+      return;
+    }
+    var name = studentInput.value.trim();
+    if (!name) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#cbd5e1";
+    state.studentName = name;
+    state.started = true;
+    saveState();
+
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
+  });
+
+  copyBtn.addEventListener("click", function() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    var report =
+      "Окружающий мир, 4 класс — Тест: «Арктические пустыни и тундра» | " +
+      "Ученик: " + state.studentName + " | " +
+      "Результат: " + score + " из " + total + " (" + percent + "%) | " +
+      "Оценка: " + gradeInfo.grade + " | " +
+      "Дата: " + state.finishedAt;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = "Скопировать результат для отправки";
+        }, 2500);
+      });
+    } else {
+      var temp = document.createElement("textarea");
+      temp.value = report;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = "Скопировать результат для отправки";
+      }, 2500);
+    }
+  });
+
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+  }
+  renderQuestions();
+  if (state.finished) {
+    showResults();
+  }
+})();
+</script>
+
+</body>
+</html>

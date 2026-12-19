@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Русский язык, 4 класс — Тест: «Склонение имён существительных»</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #fdf6f8;
+    color: #1e293b;
+    line-height: 1.55;
+    padding: 20px 15px 60px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #be123c, #7e22ce);
+    color: #ffffff;
+    padding: 30px 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(190, 18, 60, 0.22);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .login-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f3e8ff;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus {
+    border-color: #be123c;
+  }
+  .login-card input:disabled {
+    background-color: #f8fafc;
+    color: #475569;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #be123c, #9333ea);
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .question-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    border: 1px solid #fce7f3;
+    margin-bottom: 18px;
+    transition: opacity 0.3s;
+  }
+  .question-card.locked {
+    opacity: 0.7;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #fff1f2;
+    border-color: #fda4af;
+  }
+  .option-btn:disabled {
+    cursor: not-allowed;
+  }
+  .option-btn.correct {
+    background-color: #dcfce7;
+    border-color: #22c55e;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-btn.wrong {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    font-weight: 600;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #fff1f2;
+    border-left: 4px solid #be123c;
+    font-size: 15px;
+    color: #881337;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(190, 18, 60, 0.14);
+    border: 2px solid #fda4af;
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #be123c;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #be123c, #22c55e);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .grade-5 { background-color: #16a34a; }
+  .grade-4 { background-color: #0284c7; }
+  .grade-3 { background-color: #d97706; }
+  .grade-2 { background-color: #dc2626; }
+  .btn-copy {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-copy:hover {
+    background-color: #15803d;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">Русский язык, 4 класс</div>
+    <h1>Тест: «Склонение имён существительных»</h1>
+  </div>
+
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 0 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "rus_4kl_sklonenie_test_v1";
+
+  var questions = [
+    {
+        "q": "1. Сколько склонений имён существительных в русском языке?",
+        "options": [
+            "А) Два склонения",
+            "Б) Три склонения",
+            "В) Шесть склонений",
+            "Г) Четыре склонения"
+        ],
+        "correct": 1,
+        "explanation": "В русском языке у имён существительных выделяют три типа склонения: 1-е, 2-е и 3-е."
+    },
+    {
+        "q": "2. Какие имена существительные относятся к 1-му склонению?",
+        "options": [
+            "А) Существительные женского рода с нулевым окончанием",
+            "Б) Существительные среднего рода с окончаниями -о, -е",
+            "В) Существительные женского и мужского рода с окончаниями -а, -я",
+            "Г) Существительные мужского рода с нулевым окончанием"
+        ],
+        "correct": 2,
+        "explanation": "К 1-му склонению относятся существительные женского и мужского рода с окончаниями -а, -я в именительном падеже единственного числа (например: вода, земля, папа, дядя)."
+    },
+    {
+        "q": "3. Укажи имя существительное 1-го склонения:",
+        "options": [
+            "А) Степь",
+            "Б) Озеро",
+            "В) Конь",
+            "Г) Дедушка"
+        ],
+        "correct": 3,
+        "explanation": "Слово «дедушка» — существительное мужского рода с окончанием -а, поэтому оно относится к 1-му склонению."
+    },
+    {
+        "q": "4. Какие имена существительные относятся ко 2-му склонению?",
+        "options": [
+            "А) Мужского рода с нулевым окончанием и среднего рода с окончаниями -о, -е",
+            "Б) Женского и мужского рода с окончаниями -а, -я",
+            "В) Женского рода с мягким знаком на конце",
+            "Г) Только существительные среднего рода"
+        ],
+        "correct": 0,
+        "explanation": "Ко 2-му склонению относятся существительные мужского рода с нулевым окончанием (стол, конь) и среднего рода с окончаниями -о, -е (окно, поле)."
+    },
+    {
+        "q": "5. Найди строчку, в которой все слова относятся к 3-му склонению:",
+        "options": [
+            "А) Ночь, мышь, рожь",
+            "Б) День, пень, олень",
+            "В) Туча, роща, дача",
+            "Г) Море, солнце, облако"
+        ],
+        "correct": 0,
+        "explanation": "Слова «ночь», «мышь», «рожь» — существительные женского рода с нулевым окончанием и мягким знаком на конце, поэтому все они 3-го склонения."
+    },
+    {
+        "q": "6. Что нужно сделать первым делом, чтобы определить склонение имени существительного в косвенном падеже?",
+        "options": [
+            "А) Подобрать к слову проверочное слово",
+            "Б) Поставить слово в начальную форму (именительный падеж единственного числа)",
+            "В) Определить, одушевлённое оно или неодушевлённое",
+            "Г) Поставить слово во множественное число"
+        ],
+        "correct": 1,
+        "explanation": "Склонение определяется по начальной форме существительного — именительному падежу единственного числа (кто? что?)."
+    },
+    {
+        "q": "7. Определи склонение имени существительного в словосочетании «гулять по площади»:",
+        "options": [
+            "А) 1-е склонение",
+            "Б) 2-е склонение",
+            "В) 3-е склонение",
+            "Г) Несклоняемое существительное"
+        ],
+        "correct": 2,
+        "explanation": "Начальная форма — «площадь» (она моя — женский род, нулевое окончание), значит, это существительное 3-го склонения."
+    },
+    {
+        "q": "8. Какое окончание пишется у существительных 3-го склонения в родительном, дательном и предложном падежах единственного числа?",
+        "options": [
+            "А) Окончание -е",
+            "Б) Окончание -ы",
+            "В) Окончание -и",
+            "Г) Окончание -а"
+        ],
+        "correct": 2,
+        "explanation": "У существительных 3-го склонения в родительном, дательном и предложном падежах единственного числа всегда пишется окончание -и (нет степи, к степи, о степи)."
+    },
+    {
+        "q": "9. В каком слове на месте пропуска пишется буква Е?",
+        "options": [
+            "А) Рассказать о смелост...",
+            "Б) Подойти к сирен...",
+            "В) Мечтать о поездк...",
+            "Г) Ветка рябин..."
+        ],
+        "correct": 2,
+        "explanation": "Слово «поездка» 1-го склонения в предложном падеже (о чём? о поездке) имеет окончание -е."
+    },
+    {
+        "q": "10. В каком ряду оба существительных относятся ко 2-му склонению?",
+        "options": [
+            "А) Медведь, тетрадь",
+            "Б) Соловей, гнездо",
+            "В) Юноша, зеркало",
+            "Г) Сирень, дождь"
+        ],
+        "correct": 1,
+        "explanation": "«Соловей» (мужской род, нулевое окончание) и «гнездо» (средний род, окончание -о) оба относятся ко 2-му склонению."
+    }
+];
+
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    answers: {},
+    finishedAt: ""
+  };
+
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    resultBanner.textContent = "0 из " + questions.length + " (0%)";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var card = document.createElement("div");
+      card.className = "question-card" + (!state.started ? " locked" : "");
+      card.id = "q-card-" + i;
+
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = item.q;
+      card.appendChild(title);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options-list";
+
+      var hasAnswer = state.answers.hasOwnProperty(i);
+      var chosenIdx = hasAnswer ? state.answers[i] : -1;
+
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = item.options[j];
+        btn.disabled = !state.started || state.finished || hasAnswer;
+
+        if (hasAnswer) {
+          if (j === item.correct) {
+            btn.classList.add("correct");
+          } else if (j === chosenIdx) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        (function(qIndex, optIndex) {
+          btn.addEventListener("click", function() {
+            handleAnswer(qIndex, optIndex);
+          });
+        })(i, j);
+
+        optsWrap.appendChild(btn);
+      }
+
+      card.appendChild(optsWrap);
+
+      var expDiv = document.createElement("div");
+      expDiv.className = "explanation" + (hasAnswer ? " visible" : "");
+      expDiv.textContent = item.explanation;
+      card.appendChild(expDiv);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function calculateStats() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.answers.hasOwnProperty(i) && state.answers[i] === questions[i].correct) {
+        score++;
+      }
+    }
+    var total = questions.length;
+    var percent = total > 0 ? Math.round((score / total) * 100) : 0;
+    var grade = 2;
+    if (percent >= 85) {
+      grade = 5;
+    } else if (percent >= 70) {
+      grade = 4;
+    } else if (percent >= 50) {
+      grade = 3;
+    }
+    return {
+      score: score,
+      total: total,
+      percent: percent,
+      grade: grade
+    };
+  }
+
+  function showResults() {
+    var stats = calculateStats();
+    resultBanner.textContent = stats.score + " из " + stats.total + " (" + stats.percent + "%)";
+    progressBar.style.width = stats.percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Предмет и класс:</strong> Русский язык, 4 класс</div>" +
+      "<div><strong>Тема:</strong> Склонение имён существительных</div>" +
+      "<div><strong>Результат:</strong> " + stats.score + " из " + stats.total + " (" + stats.percent + "%)</div>" +
+      "<div><strong>Рекомендуемая отметка:</strong> <span class=\"grade-badge grade-" + stats.grade + "\">" + stats.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + escapeHtml(state.finishedAt) + "</div>";
+
+    resultCard.classList.add("visible");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function handleAnswer(qIndex, optIndex) {
+    if (!state.started || state.finished || state.answers.hasOwnProperty(qIndex)) {
+      return;
+    }
+    state.answers[qIndex] = optIndex;
+
+    if (Object.keys(state.answers).length === questions.length) {
+      state.finished = true;
+      var now = new Date();
+      state.finishedAt = now.toLocaleDateString("ru-RU") + " " + now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    saveState();
+    renderQuestions();
+
+    if (state.finished) {
+      showResults();
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  startBtn.addEventListener("click", function() {
+    var nameVal = studentInput.value.trim();
+    if (!nameVal) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#e2e8f0";
+    state.started = true;
+    state.studentName = nameVal;
+    saveState();
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
+  });
+
+  copyBtn.addEventListener("click", function() {
+    var stats = calculateStats();
+    var report =
+      "Тест по русскому языку (4 класс): «Склонение имён существительных»\n" +
+      "Ученик: " + state.studentName + "\n" +
+      "Результат: " + stats.score + " из " + stats.total + " (" + stats.percent + "%)\n" +
+      "Отметка: " + stats.grade + "\n" +
+      "Завершено: " + state.finishedAt;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = "Скопировать результат для отправки";
+        }, 2500);
+      });
+    } else {
+      var tempArea = document.createElement("textarea");
+      tempArea.value = report;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempArea);
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = "Скопировать результат для отправки";
+      }, 2500);
+    }
+  });
+
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+  }
+  renderQuestions();
+  if (state.finished) {
+    showResults();
+  }
+})();
+</script>
+</body>
+</html>

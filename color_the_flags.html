@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>География — Интерактивный тест: «Раскрась флаг страны»</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #eef5f9;
+    color: #1e293b;
+    line-height: 1.5;
+    padding: 20px 15px 60px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.2);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .login-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus {
+    border-color: #7c3aed;
+  }
+  .login-card input:disabled {
+    background-color: #f1f5f9;
+    color: #475569;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background-color: #7c3aed;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #6d28d9;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+  .question-card {
+    background: #ffffff;
+    padding: 22px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 22px;
+    transition: opacity 0.3s;
+  }
+  .question-card.locked {
+    opacity: 0.7;
+  }
+  .question-card.card-correct {
+    border: 2px solid #22c55e;
+  }
+  .question-card.card-wrong {
+    border: 2px solid #ef4444;
+  }
+  .question-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+  .country-highlight {
+    color: #6d28d9;
+    background: #f3e8ff;
+    padding: 2px 10px;
+    border-radius: 8px;
+  }
+  .palette-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .palette-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-right: 4px;
+  }
+  .color-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .color-swatch:hover:not(:disabled) {
+    border-color: #7c3aed;
+    transform: translateY(-1px);
+  }
+  .color-swatch.active {
+    border-color: #6d28d9;
+    background: #f3e8ff;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+  }
+  .color-swatch:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+  }
+  .swatch-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #64748b;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .canvas-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .flag-svg {
+    width: 240px;
+    height: 150px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: #e2e8f0;
+    display: block;
+    overflow: hidden;
+  }
+  .flag-zone {
+    stroke: #64748b;
+    stroke-width: 1.8;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .question-card:not(.locked):not(.answered) .flag-zone:hover {
+    opacity: 0.88;
+    stroke: #0f172a;
+    stroke-width: 2.4;
+  }
+  .question-card.locked .flag-zone,
+  .question-card.answered .flag-zone {
+    cursor: default;
+  }
+  .canvas-hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .action-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-check {
+    background-color: #0284c7;
+    color: #ffffff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-check:hover:not(:disabled) {
+    background-color: #0369a1;
+  }
+  .btn-check:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+  .warn-msg {
+    font-size: 14px;
+    color: #dc2626;
+    font-weight: 600;
+  }
+  .status-badge {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+  .status-badge.ok {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .status-badge.err {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #f3e8ff;
+    border-left: 4px solid #7c3aed;
+    font-size: 15px;
+    color: #4c1d95;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #7c3aed;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7c3aed, #22c55e);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .grade-5 { background-color: #16a34a; }
+  .grade-4 { background-color: #0284c7; }
+  .grade-3 { background-color: #d97706; }
+  .grade-2 { background-color: #dc2626; }
+  .btn-copy {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-copy:hover {
+    background-color: #15803d;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">География • Творческий практикум</div>
+    <h1>Тест: «Раскрась флаг страны»</h1>
+  </div>
+
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 10 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "geo_color_the_flags_test_v1";
+
+  var questions = [{"country": "Россия", "palette": [{"id": "white", "name": "Белый", "hex": "#ffffff"}, {"id": "blue", "name": "Синий", "hex": "#0039a6"}, {"id": "red", "name": "Красный", "hex": "#d52b1e"}], "zones": [{"id": "top", "label": "Верхняя полоса", "correct": "white", "el": "rect", "attrs": "x='0' y='0' width='240' height='50'"}, {"id": "mid", "label": "Средняя полоса", "correct": "blue", "el": "rect", "attrs": "x='0' y='50' width='240' height='50'"}, {"id": "bot", "label": "Нижняя полоса", "correct": "red", "el": "rect", "attrs": "x='0' y='100' width='240' height='50'"}], "explanation": "Флаг России состоит из трёх равных горизонтальных полос: сверху — белая, посередине — синяя, снизу — красная."}, {"country": "Франция", "palette": [{"id": "blue", "name": "Синий", "hex": "#002395"}, {"id": "white", "name": "Белый", "hex": "#ffffff"}, {"id": "red", "name": "Красный", "hex": "#ed2939"}], "zones": [{"id": "left", "label": "Левая полоса", "correct": "blue", "el": "rect", "attrs": "x='0' y='0' width='80' height='150'"}, {"id": "mid", "label": "Средняя полоса", "correct": "white", "el": "rect", "attrs": "x='80' y='0' width='80' height='150'"}, {"id": "right", "label": "Правая полоса", "correct": "red", "el": "rect", "attrs": "x='160' y='0' width='80' height='150'"}], "explanation": "Флаг Франции — вертикальный триколор: слева синий, в центре белый, справа красный."}, {"country": "Германия", "palette": [{"id": "black", "name": "Чёрный", "hex": "#111827"}, {"id": "red", "name": "Красный", "hex": "#dd0000"}, {"id": "gold", "name": "Жёлтый (золотой)", "hex": "#ffce00"}], "zones": [{"id": "top", "label": "Верхняя полоса", "correct": "black", "el": "rect", "attrs": "x='0' y='0' width='240' height='50'"}, {"id": "mid", "label": "Средняя полоса", "correct": "red", "el": "rect", "attrs": "x='0' y='50' width='240' height='50'"}, {"id": "bot", "label": "Нижняя полоса", "correct": "gold", "el": "rect", "attrs": "x='0' y='100' width='240' height='50'"}], "explanation": "Флаг Германии состоит из трёх горизонтальных полос: чёрной сверху, красной посередине и золотой (жёлтой) снизу."}, {"country": "Италия", "palette": [{"id": "green", "name": "Зелёный", "hex": "#009246"}, {"id": "white", "name": "Белый", "hex": "#ffffff"}, {"id": "red", "name": "Красный", "hex": "#ce2b37"}], "zones": [{"id": "left", "label": "Левая полоса", "correct": "green", "el": "rect", "attrs": "x='0' y='0' width='80' height='150'"}, {"id": "mid", "label": "Средняя полоса", "correct": "white", "el": "rect", "attrs": "x='80' y='0' width='80' height='150'"}, {"id": "right", "label": "Правая полоса", "correct": "red", "el": "rect", "attrs": "x='160' y='0' width='80' height='150'"}], "explanation": "Флаг Италии состоит из трёх вертикальных полос: зелёной у древка, белой в центре и красной с правого края."}, {"country": "Япония", "palette": [{"id": "white", "name": "Белый", "hex": "#ffffff"}, {"id": "red", "name": "Красный", "hex": "#bc002d"}, {"id": "yellow", "name": "Жёлтый", "hex": "#facc15"}], "zones": [{"id": "bg", "label": "Фон флага", "correct": "white", "el": "rect", "attrs": "x='0' y='0' width='240' height='150'"}, {"id": "sun", "label": "Солнечный круг", "correct": "red", "el": "circle", "attrs": "cx='120' cy='75' r='44'"}], "explanation": "Флаг Японии («Хиномару») представляет собой белое полотнище с большим красным кругом в центре, символизирующим восходящее солнце."}, {"country": "Швеция", "palette": [{"id": "blue", "name": "Синий", "hex": "#005293"}, {"id": "yellow", "name": "Жёлтый", "hex": "#fecb00"}, {"id": "white", "name": "Белый", "hex": "#ffffff"}], "zones": [{"id": "bg", "label": "Фон флага", "correct": "blue", "el": "rect", "attrs": "x='0' y='0' width='240' height='150'"}, {"id": "cross", "label": "Скандинавский крест", "correct": "yellow", "el": "path", "attrs": "d='M72,0 H102 V60 H240 V90 H102 V150 H72 V90 H0 V60 H72 Z'"}], "explanation": "Флаг Швеции — синее полотнище с жёлтым скандинавским крестом, смещённым ближе к древку."}, {"country": "Швейцария", "palette": [{"id": "red", "name": "Красный", "hex": "#d52b1e"}, {"id": "white", "name": "Белый", "hex": "#ffffff"}, {"id": "blue", "name": "Синий", "hex": "#0284c7"}], "zones": [{"id": "bg", "label": "Фон флага", "correct": "red", "el": "rect", "attrs": "x='0' y='0' width='240' height='150'"}, {"id": "cross", "label": "Крест в центре", "correct": "white", "el": "path", "attrs": "d='M105,30 H135 V60 H165 V90 H135 V120 H105 V90 H75 V60 H105 Z'"}], "explanation": "Флаг Швейцарии — ярко-красное полотнище с равносторонним белым крестом в центре."}, {"country": "Финляндия", "palette": [{"id": "white", "name": "Белый", "hex": "#ffffff"}, {"id": "blue", "name": "Синий", "hex": "#003580"}, {"id": "red", "name": "Красный", "hex": "#dc2626"}], "zones": [{"id": "bg", "label": "Фон флага", "correct": "white", "el": "rect", "attrs": "x='0' y='0' width='240' height='150'"}, {"id": "cross", "label": "Скандинавский крест", "correct": "blue", "el": "path", "attrs": "d='M70,0 H104 V58 H240 V92 H104 V150 H70 V92 H0 V58 H70 Z'"}], "explanation": "Флаг Финляндии — белое полотнище с синим скандинавским крестом, символизирующим тысячи озёр и чистое небо."}, {"country": "Армения", "palette": [{"id": "red", "name": "Красный", "hex": "#d90012"}, {"id": "blue", "name": "Синий", "hex": "#0033a0"}, {"id": "orange", "name": "Оранжевый", "hex": "#f2a800"}], "zones": [{"id": "top", "label": "Верхняя полоса", "correct": "red", "el": "rect", "attrs": "x='0' y='0' width='240' height='50'"}, {"id": "mid", "label": "Средняя полоса", "correct": "blue", "el": "rect", "attrs": "x='0' y='50' width='240' height='50'"}, {"id": "bot", "label": "Нижняя полоса", "correct": "orange", "el": "rect", "attrs": "x='0' y='100' width='240' height='50'"}], "explanation": "Флаг Армении состоит из трёх горизонтальных полос: красной сверху, синей посередине и оранжевой снизу."}, {"country": "Бразилия", "palette": [{"id": "green", "name": "Зелёный", "hex": "#009c3b"}, {"id": "yellow", "name": "Жёлтый", "hex": "#ffdf00"}, {"id": "blue", "name": "Синий", "hex": "#002776"}], "zones": [{"id": "bg", "label": "Фон флага", "correct": "green", "el": "rect", "attrs": "x='0' y='0' width='240' height='150'"}, {"id": "diamond", "label": "Ромб", "correct": "yellow", "el": "polygon", "attrs": "points='120,16 220,75 120,134 20,75'"}, {"id": "circle", "label": "Центральный шар", "correct": "blue", "el": "circle", "attrs": "cx='120' cy='75' r='34'"}], "explanation": "Флаг Бразилии состоит из зелёного полотнища, большого жёлтого ромба и синего круга (небесной сферы) в центре."}];
+
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    selectedColors: {},
+    paintedZones: {},
+    checked: {},
+    results: {},
+    finishedAt: ""
+  };
+
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function getHexById(qIndex, colorId) {
+    if (!colorId) return "#e2e8f0";
+    var pal = questions[qIndex].palette;
+    for (var i = 0; i < pal.length; i++) {
+      if (pal[i].id === colorId) return pal[i].hex;
+    }
+    return "#e2e8f0";
+  }
+
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var isChecked = !!state.checked[i];
+      var isCorrect = !!state.results[i];
+
+      if (!state.selectedColors[i]) {
+        state.selectedColors[i] = item.palette[0].id;
+      }
+      if (!state.paintedZones[i]) {
+        state.paintedZones[i] = {};
+      }
+
+      var card = document.createElement("div");
+      var cardCls = "question-card";
+      if (!state.started) cardCls += " locked";
+      if (isChecked) cardCls += isCorrect ? " answered card-correct" : " answered card-wrong";
+      card.className = cardCls;
+      card.id = "q-card-" + i;
+
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.innerHTML = (i + 1) + ". Раскрасьте флаг страны: <span class='country-highlight'>" + item.country + "</span>";
+      card.appendChild(title);
+
+      var palRow = document.createElement("div");
+      palRow.className = "palette-row";
+      var palLabel = document.createElement("span");
+      palLabel.className = "palette-label";
+      palLabel.textContent = "Выберите цвет:";
+      palRow.appendChild(palLabel);
+
+      for (var p = 0; p < item.palette.length; p++) {
+        var cObj = item.palette[p];
+        var swBtn = document.createElement("button");
+        swBtn.type = "button";
+        swBtn.className = "color-swatch" + (state.selectedColors[i] === cObj.id ? " active" : "");
+        swBtn.disabled = !state.started || state.finished || isChecked;
+        swBtn.setAttribute("data-cid", cObj.id);
+
+        var dot = document.createElement("span");
+        dot.className = "swatch-dot";
+        dot.style.backgroundColor = cObj.hex;
+        swBtn.appendChild(dot);
+
+        var txt = document.createTextNode(cObj.name);
+        swBtn.appendChild(txt);
+
+        (function(qIdx, cid) {
+          swBtn.addEventListener("click", function() {
+            selectPaletteColor(qIdx, cid);
+          });
+        })(i, cObj.id);
+
+        palRow.appendChild(swBtn);
+      }
+      card.appendChild(palRow);
+
+      var canvasArea = document.createElement("div");
+      canvasArea.className = "canvas-area";
+
+      var svgParts = ["<svg class='flag-svg' viewBox='0 0 240 150'>"];
+      for (var z = 0; z < item.zones.length; z++) {
+        var zone = item.zones[z];
+        var paintedId = isChecked ? zone.correct : state.paintedZones[i][zone.id];
+        var fillHex = getHexById(i, paintedId);
+        svgParts.push(
+          "<" + zone.el + " class='flag-zone' data-zid='" + zone.id + "' " + zone.attrs + " fill='" + fillHex + "'><title>" + zone.label + "</title></" + zone.el + ">"
+        );
+      }
+      svgParts.push("</svg>");
+      canvasArea.innerHTML = svgParts.join("");
+
+      var hint = document.createElement("div");
+      hint.className = "canvas-hint";
+      hint.textContent = isChecked
+        ? (isCorrect ? "Отлично! Флаг раскрашен правильно." : "На рисунке показана правильная расцветка флага.")
+        : "Нажимайте на части флага выше, чтобы закрасить их выбранным цветом";
+      canvasArea.appendChild(hint);
+
+      var zoneEls = canvasArea.querySelectorAll(".flag-zone");
+      for (var ze = 0; ze < zoneEls.length; ze++) {
+        (function(qIdx, el) {
+          el.addEventListener("click", function() {
+            paintZone(qIdx, el.getAttribute("data-zid"));
+          });
+        })(i, zoneEls[ze]);
+      }
+
+      card.appendChild(canvasArea);
+
+      var actRow = document.createElement("div");
+      actRow.className = "action-row";
+
+      var checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "btn-check";
+      checkBtn.id = "check-btn-" + i;
+      checkBtn.textContent = "Проверить флаг";
+      checkBtn.disabled = !state.started || state.finished || isChecked;
+
+      (function(qIdx) {
+        checkBtn.addEventListener("click", function() {
+          checkFlag(qIdx);
+        });
+      })(i);
+      actRow.appendChild(checkBtn);
+
+      var warnSpan = document.createElement("span");
+      warnSpan.className = "warn-msg";
+      warnSpan.id = "warn-" + i;
+      actRow.appendChild(warnSpan);
+
+      if (isChecked) {
+        var stBadge = document.createElement("span");
+        stBadge.className = "status-badge " + (isCorrect ? "ok" : "err");
+        stBadge.textContent = isCorrect ? "Верно (+1 балл)" : "Ошибка (0 баллов)";
+        actRow.appendChild(stBadge);
+      }
+
+      card.appendChild(actRow);
+
+      var exp = document.createElement("div");
+      exp.className = "explanation" + (isChecked ? " visible" : "");
+      exp.id = "q-exp-" + i;
+      exp.textContent = "Пояснение: " + item.explanation;
+      card.appendChild(exp);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function selectPaletteColor(qIdx, cid) {
+    if (!state.started || state.finished || state.checked[qIdx]) return;
+    state.selectedColors[qIdx] = cid;
+    saveState();
+
+    var card = document.getElementById("q-card-" + qIdx);
+    var swatches = card.querySelectorAll(".color-swatch");
+    for (var s = 0; s < swatches.length; s++) {
+      if (swatches[s].getAttribute("data-cid") === cid) {
+        swatches[s].classList.add("active");
+      } else {
+        swatches[s].classList.remove("active");
+      }
+    }
+  }
+
+  function paintZone(qIdx, zid) {
+    if (!state.started || state.finished || state.checked[qIdx]) return;
+    var activeColor = state.selectedColors[qIdx];
+    if (!activeColor) return;
+
+    if (!state.paintedZones[qIdx]) state.paintedZones[qIdx] = {};
+    state.paintedZones[qIdx][zid] = activeColor;
+    saveState();
+
+    var card = document.getElementById("q-card-" + qIdx);
+    var zoneEl = card.querySelector("[data-zid='" + zid + "']");
+    if (zoneEl) {
+      zoneEl.setAttribute("fill", getHexById(qIdx, activeColor));
+    }
+    var warn = document.getElementById("warn-" + qIdx);
+    if (warn) warn.textContent = "";
+  }
+
+  function checkFlag(qIdx) {
+    if (!state.started || state.finished || state.checked[qIdx]) return;
+
+    var item = questions[qIdx];
+    var painted = state.paintedZones[qIdx] || {};
+    for (var z = 0; z < item.zones.length; z++) {
+      if (!painted[item.zones[z].id]) {
+        var warn = document.getElementById("warn-" + qIdx);
+        warn.textContent = "Закрасьте все части флага перед проверкой!";
+        return;
+      }
+    }
+
+    var allMatch = true;
+    for (var z2 = 0; z2 < item.zones.length; z2++) {
+      var zone = item.zones[z2];
+      if (painted[zone.id] !== zone.correct) {
+        allMatch = false;
+        break;
+      }
+    }
+
+    state.checked[qIdx] = true;
+    state.results[qIdx] = allMatch;
+
+    if (Object.keys(state.checked).length === questions.length) {
+      state.finished = true;
+      state.finishedAt = formatDateTime(new Date());
+      saveState();
+      renderQuestions();
+      showResults();
+    } else {
+      saveState();
+      renderQuestions();
+    }
+  }
+
+  function formatDateTime(date) {
+    var d = String(date.getDate()).padStart(2, "0");
+    var m = String(date.getMonth() + 1).padStart(2, "0");
+    var y = date.getFullYear();
+    var hh = String(date.getHours()).padStart(2, "0");
+    var mm = String(date.getMinutes()).padStart(2, "0");
+    return d + "." + m + "." + y + " в " + hh + ":" + mm;
+  }
+
+  function calculateScore() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.results[i]) score++;
+    }
+    return score;
+  }
+
+  function getGradeInfo(percent) {
+    if (percent >= 85) {
+      return { grade: "5 (Отлично)", cls: "grade-5" };
+    }
+    if (percent >= 70) {
+      return { grade: "4 (Хорошо)", cls: "grade-4" };
+    }
+    if (percent >= 50) {
+      return { grade: "3 (Удовлетворительно)", cls: "grade-3" };
+    }
+    return { grade: "2 (Нужно повторить тему)", cls: "grade-2" };
+  }
+
+  function showResults() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    resultBanner.textContent = score + " из " + total + " (" + percent + "%)";
+    progressBar.style.width = percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Рекомендуемая оценка:</strong> <span class='grade-badge " + gradeInfo.cls + "'>" + gradeInfo.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + state.finishedAt + "</div>";
+
+    resultCard.classList.add("visible");
+    resultCard.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  startBtn.addEventListener("click", function() {
+    if (state.started) return;
+    var name = studentInput.value.trim();
+    if (!name) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#cbd5e1";
+    state.studentName = name;
+    state.started = true;
+    saveState();
+
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
+  });
+
+  copyBtn.addEventListener("click", function() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    var report =
+      "География — Тест: «Раскрась флаг страны» | " +
+      "Ученик: " + state.studentName + " | " +
+      "Результат: " + score + " из " + total + " (" + percent + "%) | " +
+      "Оценка: " + gradeInfo.grade + " | " +
+      "Дата: " + state.finishedAt;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = "Скопировать результат для отправки";
+        }, 2500);
+      });
+    } else {
+      var temp = document.createElement("textarea");
+      temp.value = report;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = "Скопировать результат для отправки";
+      }, 2500);
+    }
+  });
+
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+  }
+  renderQuestions();
+  if (state.finished) {
+    showResults();
+  }
+})();
+</script>
+
+</body>
+</html>

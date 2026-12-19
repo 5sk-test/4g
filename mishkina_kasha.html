@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Литературное чтение — Тест: «Мишкина каша» (Н. Носов)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background-color: #fef9ee;
+    color: #1e293b;
+    line-height: 1.5;
+    padding: 20px 15px 60px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: linear-gradient(135deg, #ea580c, #d97706);
+    color: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(234, 88, 12, 0.22);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .subject-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .login-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .login-card input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .login-card input:focus {
+    border-color: #ea580c;
+  }
+  .login-card input:disabled {
+    background-color: #f1f5f9;
+    color: #475569;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background-color: #ea580c;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: #c2410c;
+  }
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+  }
+  .question-card {
+    background: #ffffff;
+    padding: 22px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    transition: opacity 0.3s;
+  }
+  .question-card.locked {
+    opacity: 0.7;
+  }
+  .question-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #0f172a;
+  }
+  .scene-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #fffbeb;
+    border-radius: 12px;
+    border: 1px solid #fde68a;
+  }
+  .scene-box svg {
+    width: 260px;
+    height: 150px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    display: block;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #fff7ed;
+    border-color: #fdba74;
+  }
+  .option-btn:disabled {
+    cursor: not-allowed;
+  }
+  .option-btn.correct {
+    background-color: #dcfce7;
+    border-color: #22c55e;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-btn.wrong {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+    font-weight: 600;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #fff7ed;
+    border-left: 4px solid #ea580c;
+    font-size: 15px;
+    color: #7c2d12;
+    display: none;
+  }
+  .explanation.visible {
+    display: block;
+  }
+  .result-card {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    margin-top: 28px;
+    text-align: center;
+    display: none;
+  }
+  .result-card.visible {
+    display: block;
+  }
+  .result-banner {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ea580c;
+    margin-bottom: 14px;
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 18px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ea580c, #22c55e);
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .result-details {
+    text-align: left;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .grade-5 { background-color: #16a34a; }
+  .grade-4 { background-color: #0284c7; }
+  .grade-3 { background-color: #d97706; }
+  .grade-2 { background-color: #dc2626; }
+  .btn-copy {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .btn-copy:hover {
+    background-color: #15803d;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <div class="subject-badge">Литературное чтение • Н. Н. Носов</div>
+    <h1>Тест: «Мишкина каша»</h1>
+  </div>
+
+  <div class="login-card">
+    <input type="text" id="studentName" placeholder="Фамилия и имя ученика" autocomplete="off">
+    <button type="button" class="btn-primary" id="startBtn">Начать тест</button>
+  </div>
+
+  <div id="questionsContainer"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-banner" id="resultBanner">0 из 10 (0%)</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="result-details" id="resultDetails"></div>
+    <button type="button" class="btn-copy" id="copyBtn">Скопировать результат для отправки</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var STORAGE_KEY = "lit_nosov_mishkina_kasha_test_v1";
+
+  var questions = [{"q": "1. Почему мальчики остались на даче одни без взрослых?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#e0f2fe'/><rect y='110' width='260' height='40' fill='#86efac'/><polygon points='40,70 95,30 150,70' fill='#dc2626'/><rect x='50' y='70' width='90' height='45' fill='#fef3c7' stroke='#b45309' stroke-width='2'/><rect x='82' y='85' width='22' height='30' fill='#92400e'/><rect x='60' y='80' width='15' height='15' fill='#bae6fd' stroke='#0284c7' stroke-width='1.5'/><rect x='115' y='80' width='15' height='15' fill='#bae6fd' stroke='#0284c7' stroke-width='1.5'/><circle cx='215' cy='35' r='16' fill='#facc15'/><rect x='175' y='82' width='55' height='26' rx='6' fill='#2563eb'/><circle cx='188' cy='110' r='7' fill='#1e293b'/><circle cx='218' cy='110' r='7' fill='#1e293b'/></svg>", "options": ["А) Мама уехала в город на два дня и попросила мальчиков самих сварить обед", "Б) Мальчики сбежали из дома на рыбалку", "В) Взрослые пошли в лес за грибами до вечера"], "correct": 0, "explanation": "Маме нужно было уехать в город на два дня, и перед отъездом она подробно объяснила сыну, как сварить суп и кашу."}, {"q": "2. Что Мишка уверенно заявил, когда мама уехала?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#fef9c3'/><circle cx='130' cy='62' r='34' fill='#fde68a' stroke='#d97706' stroke-width='2'/><circle cx='118' cy='55' r='4' fill='#1e293b'/><circle cx='142' cy='55' r='4' fill='#1e293b'/><path d='M115 74 Q130 88 145 74' stroke='#1e293b' stroke-width='3' fill='none'/><path d='M96 42 Q130 18 164 42' fill='#92400e'/><rect x='95' y='98' width='70' height='45' rx='12' fill='#3b82f6'/><text x='130' y='126' font-size='14' font-weight='bold' fill='#ffffff' text-anchor='middle'>Пустяки!</text></svg>", "options": ["А) Что они пойдут обедать к соседям", "Б) Что он умеет варить кашу и это «пустяки»", "В) Что они будут есть только хлеб с вареньем"], "correct": 1, "explanation": "Мишка сказал, что ничего тут хитрого нет — он сто раз видел, как мама варит кашу, и справится с этим легко."}, {"q": "3. Чем мальчики занялись днём вместо того, чтобы пораньше приготовить обед?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#bae6fd'/><rect y='95' width='260' height='55' fill='#0284c7'/><path d='M0 105 Q30 98 60 105 T120 105 T180 105 T240 105' stroke='#e0f2fe' stroke-width='2' fill='none'/><rect x='0' y='80' width='75' height='70' fill='#65a30d'/><path d='M65 85 Q130 25 185 70' stroke='#78350f' stroke-width='3' fill='none'/><line x1='185' y1='70' x2='185' y2='115' stroke='#475569' stroke-width='1.5'/><circle cx='185' cy='102' r='4' fill='#ef4444'/><ellipse cx='205' cy='125' rx='14' ry='6' fill='#94a3b8'/><polygon points='219,125 228,119 228,131' fill='#94a3b8'/></svg>", "options": ["А) Пошли на реку ловить рыбу и купаться", "Б) Целый день читали книжки на веранде", "В) Помогали сторожу чинить забор"], "correct": 0, "explanation": "Мальчики целый день пробыли на реке — купались и ловили рыбу, а про обед вспомнили только к вечеру, когда сильно проголодались."}, {"q": "4. Какую крупу мальчики решили сварить на ужин?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#f8fafc'/><rect x='85' y='30' width='90' height='100' rx='10' fill='#fef08a' stroke='#ca8a04' stroke-width='2.5'/><rect x='95' y='52' width='70' height='36' rx='6' fill='#ffffff' stroke='#eab308' stroke-width='1.5'/><text x='130' y='75' font-size='16' font-weight='bold' fill='#854d0e' text-anchor='middle'>КРУПА</text><circle cx='110' cy='105' r='3' fill='#eab308'/><circle cx='125' cy='112' r='3' fill='#eab308'/><circle cx='140' cy='104' r='3' fill='#eab308'/><circle cx='150' cy='115' r='3' fill='#eab308'/><circle cx='115' cy='118' r='3' fill='#eab308'/></svg>", "options": ["А) Гречневую крупу", "Б) Манную крупу", "В) Пшённую крупу (пшено)"], "correct": 2, "explanation": "В шкафу стоял мешочек с пшеном — именно из пшённой крупы Мишка решил сварить кашу."}, {"q": "5. Сколько крупы Мишка насыпал в кастрюлю в самом начале?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#f1f5f9'/><rect x='65' y='45' width='130' height='85' rx='10' fill='#94a3b8' stroke='#475569' stroke-width='2.5'/><rect x='48' y='60' width='17' height='14' rx='4' fill='#475569'/><rect x='195' y='60' width='17' height='14' rx='4' fill='#475569'/><path d='M70 55 Q130 35 190 55 L190 124 L70 124 Z' fill='#facc15'/><text x='130' y='96' font-size='15' font-weight='bold' fill='#713f12' text-anchor='middle'>Доверху!</text></svg>", "options": ["А) Всего две столовые ложки", "Б) Насыпал крупы доверху, полную кастрюлю", "В) Отмерил ровно один стакан"], "correct": 1, "explanation": "Мишка не знал, что крупа сильно разбухает при варке, и насыпал кастрюлю пшена почти до самого верха."}, {"q": "6. Что начало происходить с кашей, когда она закипела на плите?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#fff7ed'/><rect x='75' y='68' width='110' height='65' rx='8' fill='#64748b'/><path d='M65 70 C60 40, 95 25, 130 32 C165 25, 200 40, 195 70 C210 78, 205 98, 185 95 L75 95 C55 98, 50 78, 65 70 Z' fill='#fde047' stroke='#eab308' stroke-width='2'/><circle cx='105' cy='48' r='6' fill='#fef9c3'/><circle cx='145' cy='44' r='8' fill='#fef9c3'/><circle cx='128' cy='60' r='5' fill='#fef9c3'/><path d='M95 138 L102 126 L109 138 Z' fill='#ef4444'/><path d='M123 138 L130 124 L137 138 Z' fill='#f97316'/><path d='M151 138 L158 126 L165 138 Z' fill='#ef4444'/></svg>", "options": ["А) Каша сразу сгорела и превратилась в уголь", "Б) Каша начала разбухать, подниматься и вылезать из кастрюли", "В) Вся вода испарилась, а крупа осталась сухой"], "correct": 1, "explanation": "Разбухая от воды, каша стала переливаться через край кастрюли и заполнила собой всю посуду в доме."}, {"q": "7. Куда друзья раскладывали «лишнюю» кашу, которая продолжала вылезать из кастрюли?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#fefce8'/><rect x='25' y='75' width='55' height='45' rx='6' fill='#38bdf8'/><path d='M25 75 Q52 55 80 75 Z' fill='#facc15'/><ellipse cx='130' cy='105' rx='35' ry='14' fill='#f43f5e'/><path d='M100 100 Q130 75 160 100 Z' fill='#facc15'/><rect x='185' y='65' width='48' height='55' rx='6' fill='#a855f7'/><path d='M185 65 Q209 45 233 65 Z' fill='#facc15'/></svg>", "options": ["А) Выбрасывали в окно прямо на грядки", "Б) В тарелки, миски, кружки и даже в кастрюлю из-под супа", "В) Складывали в полиэтиленовый пакет"], "correct": 1, "explanation": "Мальчики переложили лишнюю кашу во все тарелки, глубокие миски и кастрюли, но каша всё равно продолжала прибывать."}, {"q": "8. Что случилось с ведром, когда мальчики пошли к колодцу за водой?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#e0f2fe'/><rect x='85' y='65' width='90' height='70' fill='#94a3b8' stroke='#475569' stroke-width='2'/><polygon points='75,65 130,30 185,65' fill='#b45309'/><line x1='130' y1='65' x2='130' y2='110' stroke='#334155' stroke-width='2' stroke-dasharray='4 3'/><polygon points='118,112 142,112 138,132 122,132' fill='#cbd5e1' stroke='#475569' stroke-width='1.5'/><text x='130' y='22' font-size='14' font-weight='bold' fill='#0369a1' text-anchor='middle'>Бульк!</text></svg>", "options": ["А) Ведро упало в колодец и утонуло", "Б) У ведра отвалилось дно", "В) Ведро утащила соседская собака"], "correct": 0, "explanation": "Мишка заглянул в колодец, выпустил верёвку из рук, и ведро упало в воду, поэтому воды набрать не удалось."}, {"q": "9. Как мальчики пытались достать воду из колодца после потери ведра?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#f0fdf4'/><rect x='80' y='75' width='100' height='65' fill='#94a3b8' stroke='#475569' stroke-width='2'/><line x1='130' y1='25' x2='130' y2='95' stroke='#78350f' stroke-width='2.5'/><rect x='115' y='95' width='30' height='26' rx='4' fill='#ef4444' stroke='#991b1b' stroke-width='1.5'/><path d='M145 100 Q154 108 145 116' stroke='#991b1b' stroke-width='2.5' fill='none'/></svg>", "options": ["А) Попросили ведро у соседа", "Б) Привязали на верёвку чайник, но и он утонул", "В) Черпали воду столовой ложкой"], "correct": 1, "explanation": "Мальчики привязали к верёвке чайник, но крышка открылась, чайник зацепился за сруб, оторвался и тоже утонул в колодце."}, {"q": "10. Чем закончилась история с приготовлением ужина?", "svg": "<svg viewBox='0 0 260 150'><rect width='260' height='150' fill='#fef3c7'/><ellipse cx='130' cy='85' rx='55' ry='32' fill='#d97706' stroke='#92400e' stroke-width='2.5'/><path d='M100 68 Q112 78 120 65' stroke='#92400e' stroke-width='2' fill='none'/><path d='M130 65 Q142 78 150 65' stroke='#92400e' stroke-width='2' fill='none'/><rect x='55' y='118' width='150' height='16' rx='6' fill='#78350f'/><text x='130' y='34' font-size='15' font-weight='bold' fill='#92400e' text-anchor='middle'>Спасла соседка тётя Наташа!</text></svg>", "options": ["А) Мальчики всё-таки съели всю кашу до последней ложки", "Б) Каша вышла горькой и горелой, и соседка тётя Наташа накормила ребят хлебом с молоком", "В) Внезапно вернулась мама и сварила суп"], "correct": 1, "explanation": "Каша получилась невкусной и подгоревшей, воду из колодца ребята так и не достали, а спасла их соседка тётя Наташа, угостив хлебом и молоком."}];
+
+  var state = {
+    started: false,
+    finished: false,
+    studentName: "",
+    answers: {},
+    finishedAt: ""
+  };
+
+  var studentInput = document.getElementById("studentName");
+  var startBtn = document.getElementById("startBtn");
+  var questionsContainer = document.getElementById("questionsContainer");
+  var resultCard = document.getElementById("resultCard");
+  var resultBanner = document.getElementById("resultBanner");
+  var progressBar = document.getElementById("progressBar");
+  var resultDetails = document.getElementById("resultDetails");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state = parsed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function renderQuestions() {
+    questionsContainer.innerHTML = "";
+    for (var i = 0; i < questions.length; i++) {
+      var item = questions[i];
+      var card = document.createElement("div");
+      card.className = "question-card" + (!state.started ? " locked" : "");
+      card.id = "q-card-" + i;
+
+      var title = document.createElement("div");
+      title.className = "question-title";
+      title.textContent = item.q;
+      card.appendChild(title);
+
+      var sceneBox = document.createElement("div");
+      sceneBox.className = "scene-box";
+      sceneBox.innerHTML = item.svg;
+      card.appendChild(sceneBox);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "options-list";
+
+      var hasAnswer = state.answers.hasOwnProperty(i);
+      var chosenIdx = hasAnswer ? state.answers[i] : -1;
+
+      for (var j = 0; j < item.options.length; j++) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = item.options[j];
+        btn.disabled = !state.started || state.finished || hasAnswer;
+
+        if (hasAnswer) {
+          if (j === item.correct) {
+            btn.classList.add("correct");
+          } else if (j === chosenIdx) {
+            btn.classList.add("wrong");
+          }
+        }
+
+        (function(qIndex, optIndex) {
+          btn.addEventListener("click", function() {
+            handleAnswer(qIndex, optIndex);
+          });
+        })(i, j);
+
+        optsWrap.appendChild(btn);
+      }
+
+      card.appendChild(optsWrap);
+
+      var exp = document.createElement("div");
+      exp.className = "explanation" + (hasAnswer ? " visible" : "");
+      exp.id = "q-exp-" + i;
+      exp.textContent = "Пояснение: " + item.explanation;
+      card.appendChild(exp);
+
+      questionsContainer.appendChild(card);
+    }
+  }
+
+  function handleAnswer(qIndex, optIndex) {
+    if (!state.started || state.finished || state.answers.hasOwnProperty(qIndex)) {
+      return;
+    }
+
+    state.answers[qIndex] = optIndex;
+
+    var card = document.getElementById("q-card-" + qIndex);
+    var buttons = card.querySelectorAll(".option-btn");
+    var correctIdx = questions[qIndex].correct;
+
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].disabled = true;
+      if (j === correctIdx) {
+        buttons[j].classList.add("correct");
+      } else if (j === optIndex) {
+        buttons[j].classList.add("wrong");
+      }
+    }
+
+    var exp = document.getElementById("q-exp-" + qIndex);
+    exp.classList.add("visible");
+
+    if (Object.keys(state.answers).length === questions.length) {
+      state.finished = true;
+      state.finishedAt = formatDateTime(new Date());
+      saveState();
+      showResults();
+    } else {
+      saveState();
+    }
+  }
+
+  function formatDateTime(date) {
+    var d = String(date.getDate()).padStart(2, "0");
+    var m = String(date.getMonth() + 1).padStart(2, "0");
+    var y = date.getFullYear();
+    var hh = String(date.getHours()).padStart(2, "0");
+    var mm = String(date.getMinutes()).padStart(2, "0");
+    return d + "." + m + "." + y + " в " + hh + ":" + mm;
+  }
+
+  function calculateScore() {
+    var score = 0;
+    for (var i = 0; i < questions.length; i++) {
+      if (state.answers[i] === questions[i].correct) {
+        score++;
+      }
+    }
+    return score;
+  }
+
+  function getGradeInfo(percent) {
+    if (percent >= 85) {
+      return { grade: "5 (Отлично)", cls: "grade-5" };
+    }
+    if (percent >= 70) {
+      return { grade: "4 (Хорошо)", cls: "grade-4" };
+    }
+    if (percent >= 50) {
+      return { grade: "3 (Удовлетворительно)", cls: "grade-3" };
+    }
+    return { grade: "2 (Нужно перечитать рассказ)", cls: "grade-2" };
+  }
+
+  function showResults() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    resultBanner.textContent = score + " из " + total + " (" + percent + "%)";
+    progressBar.style.width = percent + "%";
+
+    resultDetails.innerHTML =
+      "<div><strong>Ученик:</strong> " + escapeHtml(state.studentName) + "</div>" +
+      "<div><strong>Рекомендуемая оценка:</strong> <span class='grade-badge " + gradeInfo.cls + "'>" + gradeInfo.grade + "</span></div>" +
+      "<div><strong>Дата и время завершения:</strong> " + state.finishedAt + "</div>";
+
+    resultCard.classList.add("visible");
+    resultCard.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  startBtn.addEventListener("click", function() {
+    if (state.started) {
+      return;
+    }
+    var name = studentInput.value.trim();
+    if (!name) {
+      studentInput.focus();
+      studentInput.style.borderColor = "#ef4444";
+      return;
+    }
+    studentInput.style.borderColor = "#cbd5e1";
+    state.studentName = name;
+    state.started = true;
+    saveState();
+
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+    renderQuestions();
+  });
+
+  copyBtn.addEventListener("click", function() {
+    var score = calculateScore();
+    var total = questions.length;
+    var percent = Math.round((score / total) * 100);
+    var gradeInfo = getGradeInfo(percent);
+
+    var report =
+      "Литературное чтение — Тест: «Мишкина каша» (Н. Носов) | " +
+      "Ученик: " + state.studentName + " | " +
+      "Результат: " + score + " из " + total + " (" + percent + "%) | " +
+      "Оценка: " + gradeInfo.grade + " | " +
+      "Дата: " + state.finishedAt;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(report).then(function() {
+        copyBtn.textContent = "Результат скопирован!";
+        setTimeout(function() {
+          copyBtn.textContent = "Скопировать результат для отправки";
+        }, 2500);
+      });
+    } else {
+      var temp = document.createElement("textarea");
+      temp.value = report;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      copyBtn.textContent = "Результат скопирован!";
+      setTimeout(function() {
+        copyBtn.textContent = "Скопировать результат для отправки";
+      }, 2500);
+    }
+  });
+
+  loadState();
+  if (state.started) {
+    studentInput.value = state.studentName;
+    studentInput.disabled = true;
+    startBtn.disabled = true;
+  }
+  renderQuestions();
+  if (state.finished) {
+    showResults();
+  }
+})();
+</script>
+
+</body>
+</html>
